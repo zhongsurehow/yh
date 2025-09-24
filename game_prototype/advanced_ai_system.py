@@ -367,8 +367,26 @@ class AdvancedAIPlayer:
     
     def _calculate_position_advantage(self, player: Player, game_state: GameState) -> float:
         """计算位置优势"""
-        # 简化的位置优势计算
-        return 0.5
+        # A more detailed position advantage calculation
+        position_scores = {
+            "center": 1.0, # Center is most valuable
+            "north": 0.8, "south": 0.8, "east": 0.8, "west": 0.8,
+            "northeast": 0.6, "northwest": 0.6, "southeast": 0.6, "southwest": 0.6,
+        }
+
+        player_pos_str = str(player.position) # Ensure position is a string key
+
+        # Check for direct mapping (e.g., "center")
+        if player_pos_str in position_scores:
+            return position_scores[player_pos_str]
+
+        # Check for numeric mapping if player.position is an int
+        # This is a fallback and assumes a certain board layout.
+        pos_map = {0: "northwest", 1: "north", 2: "northeast", 3: "west", 4: "center", 5: "east", 6: "southwest", 7: "south", 8: "southeast"}
+        if isinstance(player.position, int) and player.position in pos_map:
+            return position_scores.get(pos_map[player.position], 0.5)
+
+        return 0.5 # Default for unknown positions
     
     def _assess_opponent_threat(self, opponents: List[Player]) -> float:
         """评估对手威胁"""
@@ -408,8 +426,22 @@ class AdvancedAIPlayer:
     
     def _assess_board_control(self, game_state: GameState) -> float:
         """评估场面控制"""
-        # 简化的场面控制评估
-        return 0.5
+        my_score = 0
+        opponent_score = 0
+
+        for player in game_state.players.values():
+            advantage = self._calculate_position_advantage(player, game_state)
+            if player.id == self.player_id:
+                my_score += advantage
+            else:
+                opponent_score += advantage
+
+        # Normalize the score to be between 0 and 1
+        total_score = my_score + opponent_score
+        if total_score == 0:
+            return 0.5 # Avoid division by zero
+
+        return my_score / total_score
     
     def learn_from_game_result(self, game_result: str, final_game_state: GameState):
         """从游戏结果中学习"""

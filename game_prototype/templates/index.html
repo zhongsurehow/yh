@@ -19,66 +19,76 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 </head>
-<body>
+<body class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="game-title">
+                <span class="title-main">天机变</span>
+                <span class="title-sub">易经策略游戏</span>
+            </h1>
+        </div>
+        <nav role="navigation" aria-label="主导航" class="main-nav">
+            <a href="/" class="nav-link active" aria-label="游戏主界面">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">游戏大厅</span>
+            </a>
+            <a href="/codex" aria-label="查看卡牌图鉴" class="nav-link">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">卡牌图鉴</span>
+            </a>
+            <a href="/practice_mode" aria-label="练习模式" class="nav-link">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-text">练习模式</span>
+            </a>
+            <a href="/leaderboard" aria-label="排行榜" class="nav-link">
+                <span class="nav-icon">🏆</span>
+                        <span class="nav-text">排行榜</span>
+            </a>
+            <a href="/game_history" aria-label="对局历史" class="nav-link">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text">对局历史</span>
+            </a>
+            <a href="/achievements" aria-label="成就系统" class="nav-link">
+                <span class="nav-icon">🎖️</span>
+                <span class="nav-text">成就系统</span>
+            </a>
+            <a href="/statistics" aria-label="游戏统计" class="nav-link">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">游戏统计</span>
+            </a>
+        </nav>
+        <div class="sidebar-separator"></div>
+        <nav role="navigation" aria-label="扩展功能导航" class="main-nav">
+             <a href="/yijing_tutorial" aria-label="易学教程" class="nav-link">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">易学教程</span>
+            </a>
+            <a href="/ai_demo" aria-label="AI智慧演示" class="nav-link">
+                <span class="nav-icon">🧠</span>
+                <span class="nav-text">AI智慧</span>
+            </a>
+            <a href="/wisdom_system" aria-label="智慧系统" class="nav-link">
+                <span class="nav-icon">🌟</span>
+                <span class="nav-text">智慧系统</span>
+            </a>
+            <a href="/enhanced_features" aria-label="增强功能演示" class="nav-link">
+                <span class="nav-icon">⚡</span>
+                <span class="nav-text">增强功能</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+             <button id="settings-btn" class="nav-link" aria-label="游戏设置">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">设置</span>
+            </button>
+            <button id="help-btn" class="nav-link" aria-label="游戏帮助">
+                <span class="nav-icon">❓</span>
+                <span class="nav-text">帮助</span>
+            </button>
+        </div>
+    </aside>
     <div id="game-container" role="main" aria-label="游戏主界面">
         <header role="banner" class="game-header">
-            <div class="header-top">
-                <h1 class="game-title">
-                    <span class="title-main">天机变</span>
-                    <span class="title-sub">易经策略游戏</span>
-                </h1>
-                <nav role="navigation" aria-label="主导航" class="main-nav">
-                    <a href="/codex" aria-label="查看卡牌图鉴" class="nav-link">
-                        <span class="nav-icon">📚</span>
-                        <span class="nav-text">卡牌图鉴</span>
-                    </a>
-                    <a href="/enhanced_features" aria-label="增强功能演示" class="nav-link">
-                        <span class="nav-icon">⚡</span>
-                        <span class="nav-text">增强功能</span>
-                    </a>
-                    <a href="/yijing_tutorial" aria-label="易学教程" class="nav-link">
-                        <span class="nav-icon">📖</span>
-                        <span class="nav-text">易学教程</span>
-                    </a>
-                    <a href="/ai_demo" aria-label="AI智慧演示" class="nav-link">
-                        <span class="nav-icon">🧠</span>
-                        <span class="nav-text">AI智慧</span>
-                    </a>
-                    <a href="/wisdom_system" aria-label="智慧系统" class="nav-link">
-                        <span class="nav-icon">🌟</span>
-                        <span class="nav-text">智慧系统</span>
-                    </a>
-                    <a href="/statistics" aria-label="游戏统计" class="nav-link">
-                        <span class="nav-icon">📊</span>
-                        <span class="nav-text">游戏统计</span>
-                    </a>
-                    <a href="/practice_mode" aria-label="练习模式" class="nav-link">
-                        <span class="nav-icon">🎯</span>
-                        <span class="nav-text">练习模式</span>
-                    </a>
-                    <a href="/leaderboard" aria-label="排行榜" class="nav-link">
-                        <span class="nav-icon">🏆</span>
-                        <span class="nav-text">排行榜</span>
-                    </a>
-                    <a href="/game_history" aria-label="对局历史" class="nav-link">
-                        <span class="nav-icon">📜</span>
-                        <span class="nav-text">对局历史</span>
-                    </a>
-                    <a href="/achievements" aria-label="成就系统" class="nav-link">
-                        <span class="nav-icon">🎖️</span>
-                        <span class="nav-text">成就系统</span>
-                    </a>
-                    <button id="settings-btn" class="nav-link" aria-label="游戏设置">
-                        <span class="nav-icon">⚙️</span>
-                        <span class="nav-text">设置</span>
-                    </button>
-                    <button id="help-btn" class="nav-link" aria-label="游戏帮助">
-                        <span class="nav-icon">❓</span>
-                        <span class="nav-text">帮助</span>
-                    </button>
-                </nav>
-            </div>
-            
             <div class="header-info">
                 <div id="game-info" role="status" aria-live="polite" aria-label="游戏状态信息" class="game-status-panel">
                     <!-- Game info will be dynamically inserted here by game.js -->

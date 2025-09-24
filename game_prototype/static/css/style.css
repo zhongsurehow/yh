@@ -1869,6 +1869,87 @@ button:focus {
     }
 }
 
+/* Dashboard Layout */
+.dashboard-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #2c1810 0%, #4a2c1a 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #8B4513;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar .game-title {
+    align-items: center;
+}
+
+.sidebar .title-main {
+    font-size: 2.5rem;
+}
+
+.sidebar .title-sub {
+    font-size: 1rem;
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar .nav-link {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 15px;
+    gap: 15px;
+}
+
+.sidebar .nav-link.active {
+    background: rgba(218, 165, 32, 0.2);
+    border-color: #FFD700;
+}
+
+.sidebar .nav-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+}
+
+.sidebar .nav-text {
+    font-size: 1rem;
+}
+
+.sidebar-separator {
+    height: 1px;
+    background-color: #8B4513;
+    margin: 20px 0;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#game-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
 /* 游戏主体布局 */
 .game-main {
     padding: 30px;

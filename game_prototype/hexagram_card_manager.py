@@ -38,7 +38,8 @@ class HexagramCardManager:
     def load_hexagram_data(self):
         """加载64卦数据"""
         try:
-            data_file = "data/complete_64_hexagrams_full.json"
+            base_dir = os.path.dirname(__file__)
+            data_file = os.path.join(base_dir, "data/complete_64_hexagrams_full.json")
             if os.path.exists(data_file):
                 with open(data_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
@@ -56,7 +57,9 @@ class HexagramCardManager:
     def load_basic_cards(self):
         """加载基础8卦牌作为后备"""
         try:
-            with open('data/cards.json', 'r', encoding='utf-8') as f:
+            base_dir = os.path.dirname(__file__)
+            cards_path = os.path.join(base_dir, 'data/cards.json')
+            with open(cards_path, 'r', encoding='utf-8') as f:
                 cards_data = json.load(f).get('cards', {})
                 # 转换基础卡牌格式
                 for card_id, card_data in cards_data.items():

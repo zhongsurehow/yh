@@ -1,6 +1,7 @@
 import json
 import random
 import uuid
+import os
 from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit, join_room, leave_room
 from datetime import datetime
@@ -43,7 +44,9 @@ def load_game_data():
         # 然后加载基础卡牌数据作为补充
         basic_cards = []
         try:
-            with open('data/cards.json', 'r', encoding='utf-8') as f:
+            base_dir = os.path.dirname(__file__)
+            cards_path = os.path.join(base_dir, 'data/cards.json')
+            with open(cards_path, 'r', encoding='utf-8') as f:
                 cards_data = json.load(f).get('cards', {})
                 basic_cards = [Card(**data) for data in cards_data.values()]
         except Exception as e:
@@ -226,6 +229,7 @@ def handle_connect():
 @socketio.on('create_game')
 def handle_create_game(data):
     """创建新游戏"""
+    print(f"--- Received create_game event with data: {data} ---")
     print(f"收到创建游戏请求: {data}")
     try:
         player_name = data.get('player_name', '玩家1')
@@ -267,6 +271,7 @@ def handle_create_game(data):
 @socketio.on('start_game')
 def handle_start_game(data):
     """开始游戏"""
+    print(f"--- Received start_game event with data: {data} ---")
     try:
         game_id = data.get('game_id')
         ai_count = data.get('ai_count', 0)  # AI玩家数量
@@ -379,6 +384,7 @@ def handle_join_game(data):
 @socketio.on('player_action')
 def handle_player_action(data):
     """处理玩家行动 - 使用改进的游戏逻辑"""
+    print(f"--- Received player_action event with data: {data} ---")
     session_data = player_sessions.get(request.sid)
     if not session_data: 
         emit('error', {'message': '未找到会话信息'})
@@ -1126,4 +1132,4 @@ if __name__ == '__main__':
     select_daily_hexagram()
     # The app should be run with a production-ready server like Gunicorn,
     # so we don't need the debug flags here.
-    socketio.run(app, host='0.0.0.0', port=9000)
+    socketio.run(app, host='0.0.0.0', port=9000, allow_unsafe_werkzeug=True)
