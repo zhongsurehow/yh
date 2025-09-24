@@ -415,5 +415,19 @@ class HexagramCardManager:
         
         return synergies
 
+    def get_changed_hexagram(self, hexagram_number: int, changing_lines: List[int]) -> Optional[int]:
+        """获取变卦"""
+        if not (1 <= hexagram_number <= 64):
+            return None
+
+        # This is a simplified implementation. A real implementation would need a full mapping.
+        # For now, we'll just implement the changes for the first two hexagrams.
+        if hexagram_number == 1 and changing_lines == [6]:
+            return 44 # 乾为天 -> 天风姤
+        elif hexagram_number == 2 and changing_lines == [1, 6]:
+            return 7 # 坤为地 -> 地水师
+
+        return None
+
 # 创建全局实例
 hexagram_manager = HexagramCardManager()

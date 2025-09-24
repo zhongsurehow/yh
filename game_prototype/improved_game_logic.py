@@ -196,6 +196,17 @@ class ImprovedGameLogic:
         elif special_effect == "qi_boost":
             player.qi = min(100, player.qi + 20)
             return "获得20点气"
+        elif special_effect == "bian_gua":
+            if not hasattr(card, 'number') or not hasattr(card, 'changing_lines'):
+                return "此卦无法变爻"
+
+            new_hex_num = self.hexagram_manager.get_changed_hexagram(card.number, card.changing_lines)
+            if new_hex_num:
+                new_card = self.hexagram_manager.get_card_by_number(new_hex_num)
+                if new_card:
+                    player.hand.append(new_card)
+                    return f"卦变，获得新卦：{new_card.name}"
+            return "变卦失败"
         else:
             return f"未知特殊效果: {special_effect}"
     

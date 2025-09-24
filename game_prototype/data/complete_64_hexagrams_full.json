@@ -24,6 +24,10 @@
           "type": "DRAW_CARDS",
           "amount": 2,
           "description": "天道酬勤，抽取2张卡牌"
+        },
+        {
+          "type": "BIAN_GUA",
+          "description": "阳极变阴，触发变卦"
         }
       ],
       "conditions": [
@@ -38,7 +42,8 @@
       "sound_effect": "天",
       "trigram_combination": "qian_qian",
       "wuxing_element": "金",
-      "season_bonus": "秋"
+      "season_bonus": "秋",
+      "changing_lines": [6]
     },
     "hexagram_02": {
       "id": "hexagram_02",
@@ -78,7 +83,8 @@
       "sound_effect": "地",
       "trigram_combination": "kun_kun",
       "wuxing_element": "土",
-      "season_bonus": "夏"
+      "season_bonus": "夏",
+      "changing_lines": [1, 6]
     },
     "hexagram_03": {
       "id": "hexagram_03",
@@ -175,9 +181,9 @@
           "description": "获得1点阴气"
         },
         {
-          "type": "WAIT_BONUS",
-          "multiplier": 1.5,
-          "description": "等待时机，下次行动效果增强50%"
+          "type": "EMPOWER",
+          "value": 3,
+          "description": "为下一次攻击或治疗增加3点效果"
         }
       ],
       "conditions": [],
@@ -207,6 +213,12 @@
           "type": "GAIN_YANG",
           "amount": 1,
           "description": "获得1点阳气"
+        },
+        {
+          "type": "DAMAGE",
+          "target": "opponent",
+          "amount": 2,
+          "description": "对对手造成2点伤害"
         }
       ],
       "conditions": [],
@@ -422,6 +434,12 @@
           "type": "GAIN_YANG",
           "amount": 2,
           "description": "获得2点阳气"
+        },
+        {
+          "type": "DAMAGE",
+          "target": "opponent",
+          "amount": 3,
+          "description": "对对手造成3点伤害"
         }
       ],
       "conditions": [
@@ -457,6 +475,12 @@
           "type": "GAIN_YANG",
           "amount": 2,
           "description": "获得2点阳气"
+        },
+        {
+          "type": "DAMAGE",
+          "target": "opponent",
+          "amount": 4,
+          "description": "对对手造成4点伤害"
         }
       ],
       "conditions": [

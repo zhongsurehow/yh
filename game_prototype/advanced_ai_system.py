@@ -238,50 +238,61 @@ class AdvancedAIPlayer:
         
         return max(0.0, min(1.0, final_score))
     
-    def _calculate_immediate_benefit(self, action: str, game_state: GameState) -> float:
+    def _calculate_immediate_benefit(self, action: dict, game_state: GameState) -> float:
         """计算即时收益"""
         player = game_state.players[self.player_id]
-        
-        if action == "play_card" and player.hand:
-            # 评估打牌的即时收益
-            return 0.7
-        elif action == "move":
-            # 评估移动的即时收益
-            return 0.5
-        elif action == "meditate":
-            # 评估冥想的即时收益
+        action_type = action.get("action")
+
+        if action_type == "play_card":
+            card_id = action.get("card_id")
+            card = next((c for c in player.hand if c.id == card_id), None)
+            if not card: return 0.0
+
+            value = 0.0
+            for effect in card.effects:
+                if effect.get("type") == "DAMAGE":
+                    value += effect.get("amount", 0) * 0.1
+                elif effect.get("type") == "HEAL":
+                    value += effect.get("amount", 0) * 0.08
+                elif effect.get("type") == "DRAW_CARDS":
+                    value += effect.get("amount", 0) * 0.15
+            return min(value, 1.0)
+
+        elif action_type == "move":
+            return 0.3 # Moving is generally a setup action
+        elif action_type == "meditate":
             qi_need = (100 - player.qi) / 100
-            return qi_need * 0.8
-        elif action == "study":
-            # 评估学习的即时收益
+            return qi_need * 0.6 # High value if low on Qi
+        elif action_type == "study":
             hand_need = (7 - len(player.hand)) / 7
-            return hand_need * 0.6
+            return hand_need * 0.5
         else:
-            return 0.3
+            return 0.1
     
-    def _calculate_strategic_value(self, action: str, game_state: GameState, 
+    def _calculate_strategic_value(self, action: dict, game_state: GameState,
                                  situation_analysis: Dict) -> float:
         """计算策略价值"""
+        action_type = action.get("action")
         game_phase = situation_analysis["game_phase"]
-        
+        strategy = self.strategic_thinking.long_term_strategy
+
+        score = 0.0
+
+        # Game phase considerations
         if game_phase == "early":
-            # 早期重视资源积累
-            if action in ["meditate", "study"]:
-                return 0.8
-            else:
-                return 0.4
+            if action_type in ["meditate", "study"]: score += 0.3
         elif game_phase == "mid":
-            # 中期重视位置和控制
-            if action in ["move", "play_card"]:
-                return 0.7
-            else:
-                return 0.5
-        else:  # late
-            # 后期重视直接行动
-            if action == "play_card":
-                return 0.9
-            else:
-                return 0.3
+            if action_type in ["move", "play_card"]: score += 0.2
+        else: # late
+            if action_type == "play_card": score += 0.4
+
+        # Personality and strategy alignment
+        if strategy == "aggressive" and action_type == "play_card":
+            score += 0.3
+        elif strategy == "defensive" and action_type in ["meditate", "study"]:
+            score += 0.3
+
+        return min(score, 1.0)
     
     def _calculate_risk_score(self, action: str, game_state: GameState) -> float:
         """计算风险评分（越高越危险）"""
