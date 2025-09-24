@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对局历史 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>📜 对局历史</h1>
+            <nav class="breadcrumb">
+                <a href="/">首页</a> > 对局历史
+            </nav>
+        </header>
+
+        <main class="history-content">
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label>时间范围:</label>
+                    <select id="time-filter">
+                        <option value="all">全部</option>
+                        <option value="today">今日</option>
+                        <option value="week">本周</option>
+                        <option value="month">本月</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>对局结果:</label>
+                    <select id="result-filter">
+                        <option value="all">全部</option>
+                        <option value="win">胜利</option>
+                        <option value="lose">失败</option>
+                        <option value="draw">平局</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>对手类型:</label>
+                    <select id="opponent-filter">
+                        <option value="all">全部</option>
+                        <option value="ai">AI对手</option>
+                        <option value="human">人类玩家</option>
+                    </select>
+                </div>
+                <button id="apply-filters">应用筛选</button>
+            </div>
+
+            <div class="history-stats">
+                <div class="stat-card">
+                    <h3>总对局数</h3>
+                    <span class="stat-number" id="total-games">{{ history.total_games or 0 }}</span>
+                </div>
+                <div class="stat-card">
+                    <h3>胜利场次</h3>
+                    <span class="stat-number win" id="win-games">{{ history.win_games or 0 }}</span>
+                </div>
+                <div class="stat-card">
+                    <h3>失败场次</h3>
+                    <span class="stat-number lose" id="lose-games">{{ history.lose_games or 0 }}</span>
+                </div>
+                <div class="stat-card">
+                    <h3>胜率</h3>
+                    <span class="stat-number" id="win-rate">
+                        {% if history.total_games and history.total_games > 0 %}
+                            {{ "%.1f"|format((history.win_games or 0) / history.total_games * 100) }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="history-list">
+                <h3>对局记录</h3>
+                <div class="history-table">
+                    <div class="table-header">
+                        <span>时间</span>
+                        <span>对手</span>
+                        <span>结果</span>
+                        <span>持续时间</span>
+                        <span>道行变化</span>
+                        <span>操作</span>
+                    </div>
+                    <div class="table-body" id="history-records">
+                        {% if history and history.games %}
+                            {% for game in history.games %}
+                            <div class="table-row">
+                                <span class="game-time">{{ game.timestamp }}</span>
+                                <span class="opponent">{{ game.opponent }}</span>
+                                <span class="result {{ game.result }}">
+                                    {% if game.result == 'win' %}胜利
+                                    {% elif game.result == 'lose' %}失败
+                                    {% else %}平局
+                                    {% endif %}
+                                </span>
+                                <span class="duration">{{ game.duration }}</span>
+                                <span class="dao-change {{ 'positive' if game.dao_change > 0 else 'negative' }}">
+                                    {{ '+' if game.dao_change > 0 else '' }}{{ game.dao_change }}
+                                </span>
+                                <span class="actions">
+                                    <button class="view-btn" data-game-id="{{ game.id }}">查看</button>
+                                    <button class="replay-btn" data-game-id="{{ game.id }}">回放</button>
+                                </span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-data">暂无对局记录</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button id="prev-page" disabled>上一页</button>
+                <span id="page-info">第 1 页，共 1 页</span>
+                <button id="next-page" disabled>下一页</button>
+            </div>
+        </main>
+
+        <!-- 对局详情模态框 -->
+        <div id="game-detail-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>对局详情</h2>
+                <div id="game-detail-content">
+                    <!-- 动态加载对局详情 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('game-detail-modal');
+            const closeBtn = modal.querySelector('.close');
+            
+            // 查看对局详情
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('view-btn')) {
+                    const gameId = e.target.dataset.gameId;
+                    showGameDetail(gameId);
+                }
+                
+                if (e.target.classList.contains('replay-btn')) {
+                    const gameId = e.target.dataset.gameId;
+                    replayGame(gameId);
+                }
+            });
+            
+            // 关闭模态框
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // 筛选功能
+            document.getElementById('apply-filters').addEventListener('click', function() {
+                applyFilters();
+            });
+        });
+        
+        function showGameDetail(gameId) {
+            // 显示对局详情
+            const modal = document.getElementById('game-detail-modal');
+            const content = document.getElementById('game-detail-content');
+            
+            // 这里应该从服务器获取详细信息
+            content.innerHTML = `
+                <div class="game-detail">
+                    <h3>对局 #${gameId}</h3>
+                    <p>正在加载对局详情...</p>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+        
+        function replayGame(gameId) {
+            // 跳转到游戏回放页面
+            window.location.href = `/?replay=${gameId}`;
+        }
+        
+        function applyFilters() {
+            const timeFilter = document.getElementById('time-filter').value;
+            const resultFilter = document.getElementById('result-filter').value;
+            const opponentFilter = document.getElementById('opponent-filter').value;
+            
+            // 应用筛选逻辑
+            console.log('应用筛选:', { timeFilter, resultFilter, opponentFilter });
+            
+            // 这里应该重新加载筛选后的数据
+            // 暂时只是示例
+        }
+    </script>
+</body>
+</html>

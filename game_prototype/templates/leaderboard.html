@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排行榜 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>🏆 修行者排行榜</h1>
+            <nav class="breadcrumb">
+                <a href="/">首页</a> > 排行榜
+            </nav>
+        </header>
+
+        <main class="leaderboard-content">
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="overall">总排行</button>
+                <button class="tab-btn" data-tab="weekly">本周排行</button>
+                <button class="tab-btn" data-tab="monthly">本月排行</button>
+                <button class="tab-btn" data-tab="seasonal">本季排行</button>
+            </div>
+
+            <div class="leaderboard-section" id="overall-tab">
+                <h2>🌟 总体排行榜</h2>
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <span>排名</span>
+                        <span>修行者</span>
+                        <span>道行</span>
+                        <span>胜率</span>
+                        <span>总局数</span>
+                        <span>称号</span>
+                    </div>
+                    <div class="table-body" id="overall-rankings">
+                        {% if leaderboard and leaderboard.overall %}
+                            {% for player in leaderboard.overall %}
+                            <div class="table-row">
+                                <span class="rank">{{ loop.index }}</span>
+                                <span class="player-name">{{ player.name }}</span>
+                                <span class="dao-points">{{ player.dao }}</span>
+                                <span class="win-rate">{{ "%.1f"|format(player.win_rate * 100) }}%</span>
+                                <span class="total-games">{{ player.total_games }}</span>
+                                <span class="title">{{ player.title or "修行者" }}</span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-data">暂无排行数据</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-section" id="weekly-tab" style="display: none;">
+                <h2>📅 本周排行榜</h2>
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <span>排名</span>
+                        <span>修行者</span>
+                        <span>本周胜场</span>
+                        <span>本周胜率</span>
+                        <span>道行增长</span>
+                    </div>
+                    <div class="table-body" id="weekly-rankings">
+                        {% if leaderboard and leaderboard.weekly %}
+                            {% for player in leaderboard.weekly %}
+                            <div class="table-row">
+                                <span class="rank">{{ loop.index }}</span>
+                                <span class="player-name">{{ player.name }}</span>
+                                <span class="weekly-wins">{{ player.weekly_wins }}</span>
+                                <span class="weekly-rate">{{ "%.1f"|format(player.weekly_rate * 100) }}%</span>
+                                <span class="dao-growth">+{{ player.dao_growth }}</span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-data">暂无本周数据</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-showcase">
+                <h3>🎖️ 荣誉殿堂</h3>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <span class="achievement-icon">👑</span>
+                        <h4>道行第一</h4>
+                        <p id="top-dao-player">{{ leaderboard.top_dao_player or "虚位以待" }}</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="achievement-icon">⚡</span>
+                        <h4>连胜王者</h4>
+                        <p id="streak-king">{{ leaderboard.streak_king or "虚位以待" }}</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="achievement-icon">🧠</span>
+                        <h4>策略大师</h4>
+                        <p id="strategy-master">{{ leaderboard.strategy_master or "虚位以待" }}</p>
+                    </div>
+                    <div class="achievement-card">
+                        <span class="achievement-icon">🌟</span>
+                        <h4>易学宗师</h4>
+                        <p id="yixue-master">{{ leaderboard.yixue_master or "虚位以待" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ranking-info">
+                <h3>📊 排行说明</h3>
+                <ul>
+                    <li><strong>道行：</strong>综合修行成果，包括胜利、策略运用、易学理解等</li>
+                    <li><strong>胜率：</strong>总胜场数 / 总对局数</li>
+                    <li><strong>称号：</strong>根据道行和成就自动获得</li>
+                    <li><strong>排行更新：</strong>每日凌晨更新，实时显示最新数据</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabSections = document.querySelectorAll('.leaderboard-section');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    
+                    // 更新按钮状态
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示对应的标签页
+                    tabSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    document.getElementById(tabName + '-tab').style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

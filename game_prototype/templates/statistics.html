@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏统计 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .stats-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .stats-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+            border-color: #667eea;
+        }
+        .stats-title {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .stat-label {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+        }
+        .chart-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        .leaderboard {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .leaderboard-rank {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            width: 50px;
+        }
+        .leaderboard-name {
+            flex-grow: 1;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        .leaderboard-score {
+            font-size: 1.2em;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .achievement-item {
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+        .achievement-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+        .achievement-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .back-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        .filter-section {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-button:hover, .filter-button.active {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="stats-container">
+        <div class="stats-header">
+            <h1>📊 游戏统计 - 天机变数据中心</h1>
+            <p>全面的游戏数据分析，追踪你的修行之路</p>
+            <a href="/" class="back-link">🏠 返回主页</a>
+        </div>
+
+        <div class="filter-section">
+            <span style="font-weight: bold;">时间范围：</span>
+            <button class="filter-button active" onclick="filterStats('all')">全部时间</button>
+            <button class="filter-button" onclick="filterStats('week')">本周</button>
+            <button class="filter-button" onclick="filterStats('month')">本月</button>
+            <button class="filter-button" onclick="filterStats('year')">本年</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>🎮</span>
+                    总游戏局数
+                </h2>
+                <div class="stat-number" id="totalGames">{{ total_games or 156 }}</div>
+                <div class="stat-label">已完成对局</div>
+            </div>
+
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>🏆</span>
+                    胜利次数
+                </h2>
+                <div class="stat-number" id="totalWins">{{ total_wins or 89 }}</div>
+                <div class="stat-label">获得胜利</div>
+            </div>
+
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>📈</span>
+                    胜率
+                </h2>
+                <div class="stat-number" id="winRate">{{ win_rate or '57.1%' }}</div>
+                <div class="stat-label">总体胜率</div>
+            </div>
+
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>⭐</span>
+                    修行等级
+                </h2>
+                <div class="stat-number" id="playerLevel">{{ player_level or 15 }}</div>
+                <div class="stat-label">当前等级</div>
+            </div>
+
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>🃏</span>
+                    卡牌收集
+                </h2>
+                <div class="stat-number" id="cardsCollected">{{ cards_collected or '48/64' }}</div>
+                <div class="stat-label">卡牌收集进度</div>
+            </div>
+
+            <div class="stats-card">
+                <h2 class="stats-title">
+                    <span>⏱️</span>
+                    游戏时长
+                </h2>
+                <div class="stat-number" id="playTime">{{ play_time or '42h' }}</div>
+                <div class="stat-label">总游戏时间</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">
+                📈 胜率趋势图
+            </h2>
+            <canvas id="winRateChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">
+                🌟 五行属性使用统计
+            </h2>
+            <canvas id="elementChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="leaderboard">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">
+                🏆 排行榜
+            </h2>
+            <div id="leaderboardList">
+                {% if leaderboard %}
+                    {% for player in leaderboard %}
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">{{ loop.index }}</div>
+                        <div class="leaderboard-name">{{ player.name }}</div>
+                        <div class="leaderboard-score">{{ player.score }}分</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">1</div>
+                        <div class="leaderboard-name">易学大师</div>
+                        <div class="leaderboard-score">2580分</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">2</div>
+                        <div class="leaderboard-name">天机子</div>
+                        <div class="leaderboard-score">2340分</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">3</div>
+                        <div class="leaderboard-name">修行者</div>
+                        <div class="leaderboard-score">2180分</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">4</div>
+                        <div class="leaderboard-name">智慧仙人</div>
+                        <div class="leaderboard-score">1950分</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">5</div>
+                        <div class="leaderboard-name">道法自然</div>
+                        <div class="leaderboard-score">1820分</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">
+                🎯 成就系统
+            </h2>
+            <div class="achievement-grid">
+                <div class="achievement-item">
+                    <div class="achievement-icon">🏆</div>
+                    <h4>初出茅庐</h4>
+                    <p>完成第一局游戏</p>
+                    <span style="color: #28a745;">✓ 已获得</span>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">⚡</div>
+                    <h4>连胜达人</h4>
+                    <p>连续获得5场胜利</p>
+                    <span style="color: #28a745;">✓ 已获得</span>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🌟</div>
+                    <h4>五行大师</h4>
+                    <p>使用所有五行属性获胜</p>
+                    <span style="color: #28a745;">✓ 已获得</span>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">📚</div>
+                    <h4>卡牌收藏家</h4>
+                    <p>收集50张不同卡牌</p>
+                    <span style="color: #ffc107;">进行中 48/50</span>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>百战不殆</h4>
+                    <p>完成100场对局</p>
+                    <span style="color: #ffc107;">进行中 89/100</span>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">👑</div>
+                    <h4>易学宗师</h4>
+                    <p>达到20级修行等级</p>
+                    <span style="color: #dc3545;">未获得 15/20</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/" class="back-link">🏠 返回主页</a>
+            <a href="/yijing_tutorial" class="back-link">📖 易学教程</a>
+            <a href="/ai_demo" class="back-link">🤖 AI智慧</a>
+            <a href="/wisdom_system" class="back-link">🌟 智慧系统</a>
+        </div>
+    </div>
+
+    <script>
+        // 胜率趋势图
+        const winRateCtx = document.getElementById('winRateChart').getContext('2d');
+        const winRateChart = new Chart(winRateCtx, {
+            type: 'line',
+            data: {
+                labels: ['第1周', '第2周', '第3周', '第4周', '第5周', '第6周', '第7周', '第8周'],
+                datasets: [{
+                    label: '胜率 (%)',
+                    data: [45, 52, 48, 61, 58, 65, 59, 57],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 五行属性使用统计
+        const elementCtx = document.getElementById('elementChart').getContext('2d');
+        const elementChart = new Chart(elementCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['木', '火', '土', '金', '水'],
+                datasets: [{
+                    data: [22, 18, 20, 15, 25],
+                    backgroundColor: [
+                        '#28a745',  // 木 - 绿色
+                        '#dc3545',  // 火 - 红色
+                        '#ffc107',  // 土 - 黄色
+                        '#6c757d',  // 金 - 灰色
+                        '#007bff'   // 水 - 蓝色
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function filterStats(period) {
+            // 移除所有active类
+            document.querySelectorAll('.filter-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 添加active类到当前按钮
+            event.target.classList.add('active');
+            
+            // 根据时间段更新数据
+            updateStatsData(period);
+        }
+
+        function updateStatsData(period) {
+            const statsData = {
+                'all': {
+                    totalGames: 156,
+                    totalWins: 89,
+                    winRate: '57.1%',
+                    playerLevel: 15,
+                    cardsCollected: '48/64',
+                    playTime: '42h'
+                },
+                'week': {
+                    totalGames: 12,
+                    totalWins: 7,
+                    winRate: '58.3%',
+                    playerLevel: 15,
+                    cardsCollected: '48/64',
+                    playTime: '3.5h'
+                },
+                'month': {
+                    totalGames: 45,
+                    totalWins: 26,
+                    winRate: '57.8%',
+                    playerLevel: 15,
+                    cardsCollected: '48/64',
+                    playTime: '12h'
+                },
+                'year': {
+                    totalGames: 156,
+                    totalWins: 89,
+                    winRate: '57.1%',
+                    playerLevel: 15,
+                    cardsCollected: '48/64',
+                    playTime: '42h'
+                }
+            };
+
+            const data = statsData[period];
+            document.getElementById('totalGames').textContent = data.totalGames;
+            document.getElementById('totalWins').textContent = data.totalWins;
+            document.getElementById('winRate').textContent = data.winRate;
+            document.getElementById('playerLevel').textContent = data.playerLevel;
+            document.getElementById('cardsCollected').textContent = data.cardsCollected;
+            document.getElementById('playTime').textContent = data.playTime;
+        }
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('游戏统计页面加载完成');
+        });
+    </script>
+</body>
+</html>

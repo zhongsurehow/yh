@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成就系统 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>🏅 修行成就</h1>
+            <nav class="breadcrumb">
+                <a href="/">首页</a> > 成就系统
+            </nav>
+        </header>
+
+        <main class="achievements-content">
+            <div class="achievement-summary">
+                <div class="summary-card">
+                    <h3>已获得成就</h3>
+                    <span class="achievement-count" id="unlocked-count">
+                        {{ achievements.unlocked_count or 0 }}
+                    </span>
+                </div>
+                <div class="summary-card">
+                    <h3>总成就数</h3>
+                    <span class="achievement-count" id="total-count">
+                        {{ achievements.total_count or 42 }}
+                    </span>
+                </div>
+                <div class="summary-card">
+                    <h3>完成度</h3>
+                    <span class="achievement-count" id="completion-rate">
+                        {% if achievements.total_count and achievements.total_count > 0 %}
+                            {{ "%.1f"|format((achievements.unlocked_count or 0) / achievements.total_count * 100) }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="summary-card">
+                    <h3>成就点数</h3>
+                    <span class="achievement-count" id="achievement-points">
+                        {{ achievements.total_points or 0 }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="achievement-categories">
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">全部</button>
+                    <button class="tab-btn" data-category="combat">对战成就</button>
+                    <button class="tab-btn" data-category="strategy">策略成就</button>
+                    <button class="tab-btn" data-category="yixue">易学成就</button>
+                    <button class="tab-btn" data-category="collection">收集成就</button>
+                    <button class="tab-btn" data-category="special">特殊成就</button>
+                </div>
+
+                <div class="achievements-grid" id="achievements-grid">
+                    <!-- 对战成就 -->
+                    <div class="achievement-item unlocked" data-category="combat">
+                        <div class="achievement-icon">⚔️</div>
+                        <div class="achievement-info">
+                            <h4>初出茅庐</h4>
+                            <p>完成第一场对局</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%;"></div>
+                                </div>
+                                <span class="progress-text">1/1</span>
+                            </div>
+                            <span class="achievement-points">+10 点</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item" data-category="combat">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-info">
+                            <h4>百战不殆</h4>
+                            <p>获得100场胜利</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 15%;"></div>
+                                </div>
+                                <span class="progress-text">15/100</span>
+                            </div>
+                            <span class="achievement-points">+50 点</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item" data-category="combat">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-info">
+                            <h4>连胜王者</h4>
+                            <p>获得10连胜</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%;"></div>
+                                </div>
+                                <span class="progress-text">3/10</span>
+                            </div>
+                            <span class="achievement-points">+30 点</span>
+                        </div>
+                    </div>
+
+                    <!-- 策略成就 -->
+                    <div class="achievement-item" data-category="strategy">
+                        <div class="achievement-icon">🧠</div>
+                        <div class="achievement-info">
+                            <h4>策略大师</h4>
+                            <p>在一局中使用5种不同类型的卡牌</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 80%;"></div>
+                                </div>
+                                <span class="progress-text">4/5</span>
+                            </div>
+                            <span class="achievement-points">+25 点</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item unlocked" data-category="strategy">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-info">
+                            <h4>精准打击</h4>
+                            <p>使用攻击卡牌造成致命一击</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%;"></div>
+                                </div>
+                                <span class="progress-text">1/1</span>
+                            </div>
+                            <span class="achievement-points">+15 点</span>
+                        </div>
+                    </div>
+
+                    <!-- 易学成就 -->
+                    <div class="achievement-item" data-category="yixue">
+                        <div class="achievement-icon">☯️</div>
+                        <div class="achievement-info">
+                            <h4>五行通达</h4>
+                            <p>掌握五行相生相克的奥秘</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;"></div>
+                                </div>
+                                <span class="progress-text">3/5</span>
+                            </div>
+                            <span class="achievement-points">+40 点</span>
+                        </div>
+                    </div>
+
+                    <div class="achievement-item" data-category="yixue">
+                        <div class="achievement-icon">🔮</div>
+                        <div class="achievement-info">
+                            <h4>八卦精通</h4>
+                            <p>正确运用八卦方位50次</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 24%;"></div>
+                                </div>
+                                <span class="progress-text">12/50</span>
+                            </div>
+                            <span class="achievement-points">+35 点</span>
+                        </div>
+                    </div>
+
+                    <!-- 收集成就 -->
+                    <div class="achievement-item" data-category="collection">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-info">
+                            <h4>卡牌收藏家</h4>
+                            <p>收集50种不同的卡牌</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%;"></div>
+                                </div>
+                                <span class="progress-text">20/50</span>
+                            </div>
+                            <span class="achievement-points">+30 点</span>
+                        </div>
+                    </div>
+
+                    <!-- 特殊成就 -->
+                    <div class="achievement-item" data-category="special">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-info">
+                            <h4>天机洞察</h4>
+                            <p>在关键时刻做出完美决策</p>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <span class="progress-text">0/1</span>
+                            </div>
+                            <span class="achievement-points">+100 点</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievement-rewards">
+                <h3>🎁 成就奖励</h3>
+                <div class="rewards-info">
+                    <p>获得成就可以解锁以下奖励：</p>
+                    <ul>
+                        <li><strong>称号：</strong>展示你的修行成果</li>
+                        <li><strong>道行：</strong>提升你的修行等级</li>
+                        <li><strong>特殊卡牌：</strong>解锁独特的法器</li>
+                        <li><strong>装饰：</strong>个性化你的游戏界面</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const achievementItems = document.querySelectorAll('.achievement-item');
+            
+            // 分类筛选
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    
+                    // 更新按钮状态
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 筛选成就
+                    achievementItems.forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 成就点击效果
+            achievementItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('unlocked')) {
+                        // 显示成就详情或奖励信息
+                        showAchievementDetail(this);
+                    }
+                });
+            });
+        });
+        
+        function showAchievementDetail(achievementElement) {
+            const title = achievementElement.querySelector('h4').textContent;
+            const description = achievementElement.querySelector('p').textContent;
+            
+            alert(`成就：${title}\n描述：${description}\n\n恭喜你获得了这个成就！`);
+        }
+    </script>
+</body>
+</html>

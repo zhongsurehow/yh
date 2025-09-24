@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧系统 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .wisdom-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+        }
+        .wisdom-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .wisdom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .wisdom-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .wisdom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            border-color: #ff6b6b;
+        }
+        .wisdom-title {
+            color: #ff6b6b;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .divination-section {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px solid #ff6b6b;
+        }
+        .divination-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: border-color 0.3s ease;
+        }
+        .divination-input:focus {
+            border-color: #ff6b6b;
+            outline: none;
+        }
+        .divination-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        .divination-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        .divination-result {
+            background: linear-gradient(45deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            min-height: 150px;
+            white-space: pre-wrap;
+        }
+        .hexagram-display {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px;
+        }
+        .wisdom-feature {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        .wisdom-quote {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="wisdom-container">
+        <div class="wisdom-header">
+            <h1>🌟 智慧系统 - 天机变易学宝库</h1>
+            <p>汇聚千年易学智慧，为你的人生和游戏提供指导</p>
+            <a href="/" class="back-link">🏠 返回主页</a>
+        </div>
+
+        <div class="wisdom-quote">
+            "天行健，君子以自强不息；地势坤，君子以厚德载物。" —— 《易经》
+        </div>
+
+        <div class="wisdom-grid">
+            <div class="wisdom-card">
+                <h2 class="wisdom-title">
+                    <span>🔮</span>
+                    在线占卜系统
+                </h2>
+                <div>
+                    <p>基于传统易经占卜方法，结合现代算法：</p>
+                    <ul>
+                        <li><strong>三钱法</strong>：模拟古代铜钱占卜</li>
+                        <li><strong>数字起卦</strong>：现代数字化占卜方式</li>
+                        <li><strong>时间起卦</strong>：根据时辰自动起卦</li>
+                        <li><strong>梅花易数</strong>：宋代邵雍创立的占卜法</li>
+                        <li><strong>六爻预测</strong>：详细的六爻分析</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="wisdom-card">
+                <h2 class="wisdom-title">
+                    <span>📚</span>
+                    易学知识库
+                </h2>
+                <div>
+                    <p>丰富的易学知识资源：</p>
+                    <ul>
+                        <li><strong>六十四卦详解</strong>：每卦的详细解释</li>
+                        <li><strong>爻辞解析</strong>：三百八十四爻的含义</li>
+                        <li><strong>象传注释</strong>：卦象的深层含义</li>
+                        <li><strong>历史典故</strong>：易经相关的历史故事</li>
+                        <li><strong>现代应用</strong>：易学在现代的应用</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="wisdom-card">
+                <h2 class="wisdom-title">
+                    <span>🎯</span>
+                    策略指导系统
+                </h2>
+                <div>
+                    <p>为游戏和生活提供智慧指导：</p>
+                    <ul>
+                        <li><strong>决策分析</strong>：分析选择的利弊</li>
+                        <li><strong>时机把握</strong>：判断行动的最佳时机</li>
+                        <li><strong>风险评估</strong>：评估潜在的风险</li>
+                        <li><strong>机会识别</strong>：发现隐藏的机会</li>
+                        <li><strong>平衡建议</strong>：保持阴阳平衡</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="wisdom-card">
+                <h2 class="wisdom-title">
+                    <span>🌙</span>
+                    每日运势
+                </h2>
+                <div>
+                    <p>基于易经的每日指导：</p>
+                    <ul>
+                        <li><strong>今日卦象</strong>：当日的主导卦象</li>
+                        <li><strong>运势分析</strong>：整体运势趋势</li>
+                        <li><strong>行动建议</strong>：适合的行动方向</li>
+                        <li><strong>注意事项</strong>：需要避免的事情</li>
+                        <li><strong>吉时推荐</strong>：最佳行动时间</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="divination-section">
+            <h2 style="text-align: center; color: #ff6b6b; margin-bottom: 20px;">
+                🔮 在线占卜体验
+            </h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <h3>💭 问卦占卜</h3>
+                    <textarea class="divination-input" id="question" placeholder="请输入你想要占卜的问题...">我在游戏中应该选择什么策略？</textarea>
+                    <button class="divination-button" onclick="performDivination()">🎲 开始占卜</button>
+                    <div class="hexagram-display" id="hexagramDisplay">点击占卜按钮获取卦象</div>
+                </div>
+                <div>
+                    <h3>📖 卦象解读</h3>
+                    <div class="divination-result" id="divinationResult">
+占卜结果将在这里显示...
+
+🔮 卦象含义
+📊 运势分析  
+🎯 行动建议
+⚠️ 注意事项
+🌟 总体指导
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="divination-button" onclick="getDailyFortune()">🌅 获取今日运势</button>
+                <button class="divination-button" onclick="getGameStrategy()">🎮 游戏策略指导</button>
+                <button class="divination-button" onclick="getLifeWisdom()">💡 人生智慧</button>
+            </div>
+        </div>
+
+        <div class="wisdom-feature">
+            <h2 style="text-align: center; margin-bottom: 20px;">🌟 智慧系统特色功能</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>🎲 智能起卦</h4>
+                    <p>多种起卦方式，精准预测</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📚 深度解读</h4>
+                    <p>专业的卦象分析和解释</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 实用指导</h4>
+                    <p>针对性的行动建议</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌙 每日更新</h4>
+                    <p>每日运势和卦象更新</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎮 游戏融合</h4>
+                    <p>与游戏策略完美结合</p>
+                </div>
+                <div class="feature-item">
+                    <h4>💡 人生指导</h4>
+                    <p>为人生决策提供智慧</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/" class="back-link">🏠 返回主页</a>
+            <a href="/yijing_tutorial" class="back-link">📖 易学教程</a>
+            <a href="/ai_demo" class="back-link">🤖 AI智慧</a>
+        </div>
+    </div>
+
+    <script>
+        const hexagrams = [
+            { name: "乾", symbol: "☰☰", meaning: "天行健，君子以自强不息" },
+            { name: "坤", symbol: "☷☷", meaning: "地势坤，君子以厚德载物" },
+            { name: "屯", symbol: "☵☳", meaning: "云雷屯，君子以经纶" },
+            { name: "蒙", symbol: "☶☵", meaning: "山水蒙，君子以果行育德" },
+            { name: "需", symbol: "☵☰", meaning: "云天需，君子以饮食宴乐" },
+            { name: "讼", symbol: "☰☵", meaning: "天水讼，君子以作事谋始" },
+            { name: "师", symbol: "☷☵", meaning: "地水师，君子以容民畜众" },
+            { name: "比", symbol: "☵☷", meaning: "水地比，君子以建万国亲诸侯" }
+        ];
+
+        function performDivination() {
+            const question = document.getElementById('question').value;
+            const hexagramDisplay = document.getElementById('hexagramDisplay');
+            const resultDiv = document.getElementById('divinationResult');
+            
+            // 模拟占卜过程
+            hexagramDisplay.innerHTML = "🎲 正在起卦...";
+            resultDiv.innerHTML = "🔮 易经大师正在解卦...";
+            
+            setTimeout(() => {
+                const randomHexagram = hexagrams[Math.floor(Math.random() * hexagrams.length)];
+                hexagramDisplay.innerHTML = `${randomHexagram.symbol}<br>${randomHexagram.name}卦`;
+                
+                const result = `
+🔮 卦象：${randomHexagram.name}卦 ${randomHexagram.symbol}
+
+📖 卦辞：${randomHexagram.meaning}
+
+📊 运势分析：
+此卦象征着${getFortuneAnalysis(randomHexagram.name)}，
+当前运势${getFortuneLevel()}，适合${getActionAdvice()}。
+
+🎯 针对你的问题"${question}"：
+${getSpecificAdvice(randomHexagram.name)}
+
+⚠️ 注意事项：
+${getWarning(randomHexagram.name)}
+
+🌟 总体指导：
+${getOverallGuidance(randomHexagram.name)}
+                `;
+                resultDiv.innerHTML = result;
+            }, 2000);
+        }
+
+        function getDailyFortune() {
+            const resultDiv = document.getElementById('divinationResult');
+            const hexagramDisplay = document.getElementById('hexagramDisplay');
+            
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            const todayHexagram = hexagrams[dayOfYear % hexagrams.length];
+            
+            hexagramDisplay.innerHTML = `${todayHexagram.symbol}<br>今日卦象：${todayHexagram.name}`;
+            
+            resultDiv.innerHTML = `
+🌅 今日运势 (${today.toLocaleDateString()})
+
+🔮 主卦：${todayHexagram.name}卦 ${todayHexagram.symbol}
+📖 卦意：${todayHexagram.meaning}
+
+🌟 今日指导：
+- 整体运势：${getDailyFortune()}
+- 工作学习：适合${getWorkAdvice()}
+- 人际关系：宜${getRelationshipAdvice()}
+- 健康养生：注意${getHealthAdvice()}
+
+🎮 游戏建议：
+今日适合使用${getGameElementAdvice()}属性卡牌，
+在${getPositionAdvice()}位置能获得额外加成。
+
+⏰ 吉时：${getLuckyTime()}
+🚫 忌时：${getUnluckyTime()}
+            `;
+        }
+
+        function getGameStrategy() {
+            const resultDiv = document.getElementById('divinationResult');
+            const hexagramDisplay = document.getElementById('hexagramDisplay');
+            
+            const strategyHexagram = hexagrams[Math.floor(Math.random() * hexagrams.length)];
+            hexagramDisplay.innerHTML = `${strategyHexagram.symbol}<br>策略卦象：${strategyHexagram.name}`;
+            
+            resultDiv.innerHTML = `
+🎮 游戏策略指导
+
+🔮 策略卦象：${strategyHexagram.name}卦
+📊 战术分析：${getStrategyAnalysis(strategyHexagram.name)}
+
+🎯 推荐策略：
+1. 主要战术：${getPrimaryStrategy()}
+2. 辅助策略：${getSecondaryStrategy()}
+3. 应急预案：${getEmergencyPlan()}
+
+🃏 卡牌建议：
+- 优先使用：${getCardAdvice()}
+- 保留手牌：${getKeepCardAdvice()}
+- 组合推荐：${getComboAdvice()}
+
+📍 位置选择：
+最佳位置：${getBestPosition()}
+次优位置：${getSecondPosition()}
+
+⚡ 时机把握：
+进攻时机：${getAttackTiming()}
+防守时机：${getDefenseTiming()}
+            `;
+        }
+
+        function getLifeWisdom() {
+            const resultDiv = document.getElementById('divinationResult');
+            const hexagramDisplay = document.getElementById('hexagramDisplay');
+            
+            const wisdomHexagram = hexagrams[Math.floor(Math.random() * hexagrams.length)];
+            hexagramDisplay.innerHTML = `${wisdomHexagram.symbol}<br>智慧卦象：${wisdomHexagram.name}`;
+            
+            resultDiv.innerHTML = `
+💡 人生智慧指导
+
+🔮 智慧卦象：${wisdomHexagram.name}卦
+📖 古人智慧：${wisdomHexagram.meaning}
+
+🌟 人生启示：
+${getLifeInsight(wisdomHexagram.name)}
+
+💭 修身养性：
+- 品德修养：${getMoralAdvice()}
+- 学习成长：${getLearningAdvice()}
+- 人际交往：${getSocialAdvice()}
+
+🎯 目标规划：
+- 短期目标：${getShortTermGoal()}
+- 长期愿景：${getLongTermVision()}
+- 实现路径：${getAchievementPath()}
+
+⚖️ 平衡之道：
+工作与生活：${getWorkLifeBalance()}
+进取与守成：${getProgressBalance()}
+            `;
+        }
+
+        // 辅助函数
+        function getFortuneAnalysis(hexagram) {
+            const analyses = ["积极向上的能量", "稳定发展的趋势", "变化中的机遇", "内在的力量"];
+            return analyses[Math.floor(Math.random() * analyses.length)];
+        }
+
+        function getFortuneLevel() {
+            const levels = ["上升", "平稳", "波动", "转机"];
+            return levels[Math.floor(Math.random() * levels.length)];
+        }
+
+        function getActionAdvice() {
+            const advices = ["主动出击", "稳健前进", "静观其变", "积蓄力量"];
+            return advices[Math.floor(Math.random() * advices.length)];
+        }
+
+        function getSpecificAdvice(hexagram) {
+            return "根据卦象显示，当前是采取行动的好时机，但需要保持谨慎和智慧。";
+        }
+
+        function getWarning(hexagram) {
+            return "避免冲动行事，多听取他人意见，保持内心平静。";
+        }
+
+        function getOverallGuidance(hexagram) {
+            return "顺应自然规律，保持积极心态，相信自己的判断力。";
+        }
+
+        // 更多辅助函数...
+        function getDailyFortune() { return "稳中有升"; }
+        function getWorkAdvice() { return "专注学习"; }
+        function getRelationshipAdvice() { return "真诚待人"; }
+        function getHealthAdvice() { return "劳逸结合"; }
+        function getGameElementAdvice() { return "火"; }
+        function getPositionAdvice() { return "离"; }
+        function getLuckyTime() { return "上午9-11点"; }
+        function getUnluckyTime() { return "下午3-5点"; }
+        function getStrategyAnalysis() { return "攻守兼备，以守为攻"; }
+        function getPrimaryStrategy() { return "稳扎稳打，步步为营"; }
+        function getSecondaryStrategy() { return "灵活应变，见机行事"; }
+        function getEmergencyPlan() { return "保存实力，等待时机"; }
+        function getCardAdvice() { return "五行相生组合"; }
+        function getKeepCardAdvice() { return "防御类卡牌"; }
+        function getComboAdvice() { return "木火土连击"; }
+        function getBestPosition() { return "中宫"; }
+        function getSecondPosition() { return "乾位"; }
+        function getAttackTiming() { return "对手露出破绽时"; }
+        function getDefenseTiming() { return "自身资源不足时"; }
+        function getLifeInsight() { return "人生如棋，每一步都要深思熟虑"; }
+        function getMoralAdvice() { return "诚信为本，厚德载物"; }
+        function getLearningAdvice() { return "学而时习之，不亦说乎"; }
+        function getSocialAdvice() { return "以和为贵，求同存异"; }
+        function getShortTermGoal() { return "提升个人能力"; }
+        function getLongTermVision() { return "实现人生价值"; }
+        function getAchievementPath() { return "持续学习，不断实践"; }
+        function getWorkLifeBalance() { return "张弛有度，劳逸结合"; }
+        function getProgressBalance() { return "进取时保持谦逊，守成时不忘创新"; }
+    </script>
+</body>
+</html>

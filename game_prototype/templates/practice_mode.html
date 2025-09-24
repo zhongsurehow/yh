@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习模式 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>🎯 练习模式</h1>
+            <nav class="breadcrumb">
+                <a href="/">首页</a> > 练习模式
+            </nav>
+        </header>
+
+        <main class="practice-content">
+            <div class="practice-modes">
+                <div class="mode-card">
+                    <h2>🤖 AI对战练习</h2>
+                    <p>与不同难度的AI对手进行练习，提升你的策略技巧</p>
+                    <div class="difficulty-options">
+                        <button class="practice-btn" data-mode="ai" data-difficulty="easy">
+                            初学者 - 学者型AI
+                        </button>
+                        <button class="practice-btn" data-mode="ai" data-difficulty="normal">
+                            进阶者 - 平衡型AI
+                        </button>
+                        <button class="practice-btn" data-mode="ai" data-difficulty="hard">
+                            大师级 - 策略宗师AI
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mode-card">
+                    <h2>📚 卡牌学习模式</h2>
+                    <p>学习各种卡牌的效果和组合策略</p>
+                    <button class="practice-btn" data-mode="cards">
+                        开始学习卡牌
+                    </button>
+                </div>
+
+                <div class="mode-card">
+                    <h2>☯️ 易学基础练习</h2>
+                    <p>练习五行相生相克、八卦方位等基础知识</p>
+                    <button class="practice-btn" data-mode="yixue">
+                        易学基础练习
+                    </button>
+                </div>
+
+                <div class="mode-card">
+                    <h2>🎲 随机挑战</h2>
+                    <p>面对随机生成的挑战场景，测试你的应变能力</p>
+                    <button class="practice-btn" data-mode="challenge">
+                        开始随机挑战
+                    </button>
+                </div>
+            </div>
+
+            <div class="practice-stats">
+                <h3>📊 练习统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">总练习次数:</span>
+                        <span class="stat-value" id="total-practices">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">胜率:</span>
+                        <span class="stat-value" id="win-rate">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">最高连胜:</span>
+                        <span class="stat-value" id="max-streak">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const practiceButtons = document.querySelectorAll('.practice-btn');
+            
+            practiceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const mode = this.dataset.mode;
+                    const difficulty = this.dataset.difficulty;
+                    
+                    if (mode === 'ai') {
+                        // 启动AI练习模式
+                        window.location.href = `/?practice=ai&difficulty=${difficulty}`;
+                    } else if (mode === 'cards') {
+                        // 跳转到卡牌学习
+                        window.location.href = '/codex?mode=learning';
+                    } else if (mode === 'yixue') {
+                        // 跳转到易学教程
+                        window.location.href = '/yijing_tutorial?mode=practice';
+                    } else if (mode === 'challenge') {
+                        // 启动随机挑战
+                        window.location.href = '/?practice=challenge';
+                    }
+                });
+            });
+            
+            // 加载练习统计
+            loadPracticeStats();
+        });
+        
+        function loadPracticeStats() {
+            // 从localStorage加载练习统计
+            const stats = JSON.parse(localStorage.getItem('practiceStats') || '{}');
+            
+            document.getElementById('total-practices').textContent = stats.total || 0;
+            document.getElementById('win-rate').textContent = 
+                stats.total ? Math.round((stats.wins || 0) / stats.total * 100) + '%' : '0%';
+            document.getElementById('max-streak').textContent = stats.maxStreak || 0;
+        }
+    </script>
+</body>
+</html>

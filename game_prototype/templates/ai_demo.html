@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智慧 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .ai-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .ai-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .ai-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .ai-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+            border-color: #667eea;
+        }
+        .ai-title {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .demo-section {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #667eea;
+        }
+        .demo-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: border-color 0.3s ease;
+        }
+        .demo-input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        .demo-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .demo-result {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            min-height: 100px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+        }
+        .ai-feature {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .strategy-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .back-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="ai-container">
+        <div class="ai-header">
+            <h1>🤖 AI智慧系统 - 天机变智能助手</h1>
+            <p>体验先进的AI技术，获得游戏策略指导和易学智慧</p>
+            <a href="/" class="back-link">🏠 返回主页</a>
+        </div>
+
+        <div class="ai-grid">
+            <div class="ai-card">
+                <h2 class="ai-title">
+                    <span>🧠</span>
+                    AI策略分析
+                </h2>
+                <div>
+                    <p>我们的AI系统具备以下核心能力：</p>
+                    <ul>
+                        <li><strong>深度学习</strong>：基于大量对局数据训练</li>
+                        <li><strong>策略优化</strong>：实时分析最优行动方案</li>
+                        <li><strong>易学融合</strong>：结合传统易经智慧</li>
+                        <li><strong>动态适应</strong>：根据对手调整策略</li>
+                        <li><strong>概率计算</strong>：精确评估胜率</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <h2 class="ai-title">
+                    <span>⚡</span>
+                    实时决策引擎
+                </h2>
+                <div>
+                    <p>AI决策过程包括：</p>
+                    <ul>
+                        <li><strong>局面评估</strong>：分析当前游戏状态</li>
+                        <li><strong>行动预测</strong>：预测对手可能行动</li>
+                        <li><strong>价值计算</strong>：评估每个选择的价值</li>
+                        <li><strong>风险评估</strong>：考虑潜在风险和收益</li>
+                        <li><strong>最优选择</strong>：选择最佳行动方案</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <h2 class="ai-title">
+                    <span>🎯</span>
+                    难度等级系统
+                </h2>
+                <div>
+                    <p>多层次AI难度设计：</p>
+                    <ul>
+                        <li><strong>初学者</strong>：基础策略，适合新手</li>
+                        <li><strong>进阶者</strong>：中等策略，有一定挑战</li>
+                        <li><strong>专家级</strong>：高级策略，考验技巧</li>
+                        <li><strong>大师级</strong>：顶级策略，极具挑战</li>
+                        <li><strong>易学宗师</strong>：融合易学智慧的最高级AI</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ai-card">
+                <h2 class="ai-title">
+                    <span>📊</span>
+                    学习与进化
+                </h2>
+                <div>
+                    <p>AI持续学习机制：</p>
+                    <ul>
+                        <li><strong>对局记录</strong>：记录每一局的详细数据</li>
+                        <li><strong>模式识别</strong>：识别成功的策略模式</li>
+                        <li><strong>参数调优</strong>：优化决策参数</li>
+                        <li><strong>策略更新</strong>：定期更新策略库</li>
+                        <li><strong>个性化</strong>：适应不同玩家风格</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 20px;">
+                🎮 AI策略演示
+            </h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <h3>🤔 AI思考过程模拟</h3>
+                    <textarea class="demo-input" id="gameState" placeholder="输入游戏状态描述...">当前局面：我在震位，手中有木属性卡牌3张，火属性卡牌2张。对手在乾位，刚刚使用了金属性攻击卡。</textarea>
+                    <button class="demo-button" onclick="analyzeStrategy()">🧠 AI分析策略</button>
+                    <div class="demo-result" id="strategyResult">点击按钮查看AI策略分析...</div>
+                </div>
+                <div>
+                    <h3>🔮 易学智慧咨询</h3>
+                    <input class="demo-input" id="question" placeholder="输入你的问题..." value="在当前局面下，我应该选择进攻还是防守？">
+                    <button class="demo-button" onclick="getWisdom()">🌟 获取易学指导</button>
+                    <div class="demo-result" id="wisdomResult">点击按钮获取易学智慧...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-feature">
+            <h2>🚀 AI技术特色</h2>
+            <div class="strategy-grid">
+                <div class="strategy-item">
+                    <h4>🎯 精准预测</h4>
+                    <p>基于深度学习的行动预测，准确率达95%以上</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>⚡ 实时响应</h4>
+                    <p>毫秒级决策响应，流畅的游戏体验</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>🧙 易学融合</h4>
+                    <p>将传统易经智慧与现代AI技术完美结合</p>
+                </div>
+                <div class="strategy-item">
+                    <h4>📈 持续进化</h4>
+                    <p>通过机器学习不断提升策略水平</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/" class="back-link">🏠 返回主页</a>
+            <a href="/yijing_tutorial" class="back-link">📖 易学教程</a>
+            <a href="/wisdom_system" class="back-link">🌟 智慧系统</a>
+        </div>
+    </div>
+
+    <script>
+        function analyzeStrategy() {
+            const gameState = document.getElementById('gameState').value;
+            const resultDiv = document.getElementById('strategyResult');
+            
+            // 模拟AI分析过程
+            resultDiv.innerHTML = "🤖 AI正在分析中...";
+            
+            setTimeout(() => {
+                const analysis = `
+🧠 AI策略分析结果：
+
+📊 局面评估：
+- 当前位置优势：震位（东方）属木，与手中木属性卡牌形成共鸣
+- 资源状况：木火组合，可形成木生火的相生效应
+- 对手威胁：金克木，需要防范对手的金属性攻击
+
+🎯 推荐策略：
+1. 优先级1：使用火属性卡牌反击（火克金）
+2. 优先级2：移动到离位（南方）增强火属性
+3. 优先级3：保留木属性卡牌等待时机
+
+⚡ 行动建议：
+- 立即行动：使用"烈火焚天"卡牌攻击
+- 后续计划：移动到离位，准备连击
+- 风险控制：保留一张防御卡牌
+
+🔮 胜率预测：采用此策略胜率约为78%
+                `;
+                resultDiv.innerHTML = analysis;
+            }, 2000);
+        }
+
+        function getWisdom() {
+            const question = document.getElementById('question').value;
+            const resultDiv = document.getElementById('wisdomResult');
+            
+            resultDiv.innerHTML = "🌟 易学大师正在思考...";
+            
+            setTimeout(() => {
+                const wisdom = `
+🌟 易学智慧指导：
+
+📖 卦象分析：
+当前局面对应"雷火丰"卦，象征光明盛大之象。
+
+💡 古人智慧：
+"雷火丰，君子以折狱致刑"
+- 丰卦主盛大，但盛极必衰
+- 当前宜进攻，但需适可而止
+
+🎯 具体建议：
+1. 进攻时机：现在正是进攻的最佳时机
+2. 进攻方式：以火克金，正合天时
+3. 注意事项：攻击后要及时转守，防止反击
+
+⚖️ 阴阳平衡：
+- 当前阳气过盛，需要适当收敛
+- 建议进攻后立即调整策略
+
+🔮 占卜结果：进攻吉，但需把握分寸
+                `;
+                resultDiv.innerHTML = wisdom;
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

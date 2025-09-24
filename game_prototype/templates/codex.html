@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Codex - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="codex-container">
+        <header>
+            <h1>Card Codex (卡牌图鉴)</h1>
+            <p>Browse all the cards in the game.</p>
+            <a href="/">Back to Game</a>
+        </header>
+
+        <div id="codex-filters">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="hexagram">Hexagram</button>
+            <button class="filter-btn" data-filter="yang">Yang</button>
+            <button class="filter-btn" data-filter="yin">Yin</button>
+        </div>
+
+        <div id="codex-grid">
+            {% for card in all_cards %}
+                <div class="card-codex-entry" data-type="{{ card.type }}" data-element="{{ card.element }}">
+                    <strong>{{ card.name }}</strong>
+                    <p><em>{{ card.description }}</em></p>
+                    <small>Type: {{ card.type }} | Element: {{ card.element }}</small>
+                    <small>Cost: {{ card.cost }} | Power: {{ card.power }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="/static/js/codex.js"></script>
+</body>
+</html>

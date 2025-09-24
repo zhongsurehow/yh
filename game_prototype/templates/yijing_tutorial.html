@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>易学教程 - 天机变</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .tutorial-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .tutorial-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .tutorial-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+            border-color: #8B4513;
+        }
+        .tutorial-title {
+            color: #8B4513;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tutorial-content {
+            line-height: 1.6;
+            color: #333;
+        }
+        .bagua-section {
+            background: linear-gradient(45deg, #FFE4B5, #F0E68C);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .bagua-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        .bagua-item {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            border: 2px solid #8B4513;
+            transition: all 0.3s ease;
+        }
+        .bagua-item:hover {
+            background: #8B4513;
+            color: white;
+            transform: scale(1.05);
+        }
+        .wuxing-section {
+            background: linear-gradient(45deg, #E6E6FA, #DDA0DD);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .wuxing-cycle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .wuxing-element {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 3px solid;
+            transition: all 0.3s ease;
+        }
+        .wuxing-element:hover {
+            transform: scale(1.1);
+        }
+        .wood { border-color: #228B22; color: #228B22; }
+        .fire { border-color: #DC143C; color: #DC143C; }
+        .earth { border-color: #DAA520; color: #DAA520; }
+        .metal { border-color: #C0C0C0; color: #696969; }
+        .water { border-color: #4169E1; color: #4169E1; }
+        .back-link {
+            display: inline-block;
+            background: #8B4513;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #A0522D;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="tutorial-container">
+        <div class="tutorial-header">
+            <h1>📖 易学教程 - 天机变智慧之源</h1>
+            <p>深入了解易经文化，掌握天机变游戏的精髓</p>
+            <a href="/" class="back-link">🏠 返回主页</a>
+        </div>
+
+        <div class="tutorial-grid">
+            <div class="tutorial-card">
+                <h2 class="tutorial-title">
+                    <span>☯️</span>
+                    阴阳之道
+                </h2>
+                <div class="tutorial-content">
+                    <p><strong>阴阳</strong>是易经的核心概念，代表宇宙万物的对立统一。</p>
+                    <ul>
+                        <li><strong>阴</strong>：柔、静、收敛、向内</li>
+                        <li><strong>阳</strong>：刚、动、发散、向外</li>
+                        <li><strong>平衡</strong>：阴阳调和，万物生长</li>
+                    </ul>
+                    <p>在游戏中，保持阴阳平衡能获得额外的力量加成。</p>
+                </div>
+            </div>
+
+            <div class="tutorial-card">
+                <h2 class="tutorial-title">
+                    <span>🌟</span>
+                    五行相生相克
+                </h2>
+                <div class="tutorial-content">
+                    <p><strong>五行</strong>是构成万物的五种基本元素：</p>
+                    <ul>
+                        <li><strong>木</strong>：生长、创造、春天</li>
+                        <li><strong>火</strong>：热情、光明、夏天</li>
+                        <li><strong>土</strong>：稳定、包容、长夏</li>
+                        <li><strong>金</strong>：收敛、坚固、秋天</li>
+                        <li><strong>水</strong>：流动、智慧、冬天</li>
+                    </ul>
+                    <p><strong>相生</strong>：木→火→土→金→水→木</p>
+                    <p><strong>相克</strong>：木克土，土克水，水克火，火克金，金克木</p>
+                </div>
+            </div>
+
+            <div class="tutorial-card">
+                <h2 class="tutorial-title">
+                    <span>🎯</span>
+                    游戏策略要点
+                </h2>
+                <div class="tutorial-content">
+                    <p>掌握这些策略，成为天机变大师：</p>
+                    <ul>
+                        <li><strong>位置选择</strong>：不同八卦位有不同加成</li>
+                        <li><strong>时机把握</strong>：顺应天时，事半功倍</li>
+                        <li><strong>资源管理</strong>：平衡气、道、阴阳</li>
+                        <li><strong>卡牌组合</strong>：发挥五行相生效果</li>
+                        <li><strong>易学智慧</strong>：运用占卜指导决策</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tutorial-card">
+                <h2 class="tutorial-title">
+                    <span>📚</span>
+                    六十四卦精要
+                </h2>
+                <div class="tutorial-content">
+                    <p>六十四卦是易经的核心，每一卦都蕴含深刻智慧：</p>
+                    <ul>
+                        <li><strong>乾卦</strong>：天行健，君子以自强不息</li>
+                        <li><strong>坤卦</strong>：地势坤，君子以厚德载物</li>
+                        <li><strong>屯卦</strong>：云雷屯，君子以经纶</li>
+                        <li><strong>蒙卦</strong>：山水蒙，君子以果行育德</li>
+                    </ul>
+                    <p>每张卡牌都对应一个卦象，理解其含义能更好地运用。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bagua-section">
+            <h2 style="text-align: center; color: #8B4513; margin-bottom: 20px;">
+                🏛️ 八卦方位图
+            </h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                八卦代表八个方位，每个方位都有其独特的属性和力量
+            </p>
+            <div class="bagua-grid">
+                <div class="bagua-item">☶<br>艮<br>东北</div>
+                <div class="bagua-item">☲<br>离<br>南</div>
+                <div class="bagua-item">☷<br>坤<br>西南</div>
+                <div class="bagua-item">☳<br>震<br>东</div>
+                <div class="bagua-item">⚊⚊<br>中宫<br>中央</div>
+                <div class="bagua-item">☱<br>兑<br>西</div>
+                <div class="bagua-item">☴<br>巽<br>东南</div>
+                <div class="bagua-item">☵<br>坎<br>北</div>
+                <div class="bagua-item">☰<br>乾<br>西北</div>
+            </div>
+        </div>
+
+        <div class="wuxing-section">
+            <h2 style="text-align: center; color: #8B4513; margin-bottom: 20px;">
+                🔄 五行循环图
+            </h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                五行相生相克，构成宇宙万物的基本规律
+            </p>
+            <div class="wuxing-cycle">
+                <div class="wuxing-element wood">木</div>
+                <span style="font-size: 1.5em;">→</span>
+                <div class="wuxing-element fire">火</div>
+                <span style="font-size: 1.5em;">→</span>
+                <div class="wuxing-element earth">土</div>
+                <span style="font-size: 1.5em;">→</span>
+                <div class="wuxing-element metal">金</div>
+                <span style="font-size: 1.5em;">→</span>
+                <div class="wuxing-element water">水</div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">
+                <strong>相生循环</strong>：木生火，火生土，土生金，金生水，水生木<br>
+                <strong>相克关系</strong>：木克土，土克水，水克火，火克金，金克木
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/" class="back-link">🏠 返回主页开始修行</a>
+            <a href="/codex" class="back-link">📚 查看卡牌图鉴</a>
+        </div>
+    </div>
+</body>
+</html>

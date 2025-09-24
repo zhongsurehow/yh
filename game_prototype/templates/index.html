@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天机变 - 易经策略游戏</title>
+    
+    <!-- 性能优化 -->
+    <meta name="theme-color" content="#8B4513">
+    <meta name="description" content="天机变 - 基于正宗易经文化的策略游戏，体验古代智慧与现代游戏的完美结合">
+    <meta name="keywords" content="易经,八卦,五行,策略游戏,天机变,周易">
+    <link rel="preload" href="/static/css/style.css" as="style">
+    <link rel="preload" href="/static/js/game.js" as="script">
+    <link rel="dns-prefetch" href="https://cdn.socket.io">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="game-container" role="main" aria-label="游戏主界面">
+        <header role="banner" class="game-header">
+            <div class="header-top">
+                <h1 class="game-title">
+                    <span class="title-main">天机变</span>
+                    <span class="title-sub">易经策略游戏</span>
+                </h1>
+                <nav role="navigation" aria-label="主导航" class="main-nav">
+                    <a href="/codex" aria-label="查看卡牌图鉴" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">卡牌图鉴</span>
+                    </a>
+                    <a href="/enhanced_features" aria-label="增强功能演示" class="nav-link">
+                        <span class="nav-icon">⚡</span>
+                        <span class="nav-text">增强功能</span>
+                    </a>
+                    <a href="/yijing_tutorial" aria-label="易学教程" class="nav-link">
+                        <span class="nav-icon">📖</span>
+                        <span class="nav-text">易学教程</span>
+                    </a>
+                    <a href="/ai_demo" aria-label="AI智慧演示" class="nav-link">
+                        <span class="nav-icon">🧠</span>
+                        <span class="nav-text">AI智慧</span>
+                    </a>
+                    <a href="/wisdom_system" aria-label="智慧系统" class="nav-link">
+                        <span class="nav-icon">🌟</span>
+                        <span class="nav-text">智慧系统</span>
+                    </a>
+                    <a href="/statistics" aria-label="游戏统计" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">游戏统计</span>
+                    </a>
+                    <a href="/practice_mode" aria-label="练习模式" class="nav-link">
+                        <span class="nav-icon">🎯</span>
+                        <span class="nav-text">练习模式</span>
+                    </a>
+                    <a href="/leaderboard" aria-label="排行榜" class="nav-link">
+                        <span class="nav-icon">🏆</span>
+                        <span class="nav-text">排行榜</span>
+                    </a>
+                    <a href="/game_history" aria-label="对局历史" class="nav-link">
+                        <span class="nav-icon">📜</span>
+                        <span class="nav-text">对局历史</span>
+                    </a>
+                    <a href="/achievements" aria-label="成就系统" class="nav-link">
+                        <span class="nav-icon">🎖️</span>
+                        <span class="nav-text">成就系统</span>
+                    </a>
+                    <button id="settings-btn" class="nav-link" aria-label="游戏设置">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">设置</span>
+                    </button>
+                    <button id="help-btn" class="nav-link" aria-label="游戏帮助">
+                        <span class="nav-icon">❓</span>
+                        <span class="nav-text">帮助</span>
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="header-info">
+                <div id="game-info" role="status" aria-live="polite" aria-label="游戏状态信息" class="game-status-panel">
+                    <!-- Game info will be dynamically inserted here by game.js -->
+                </div>
+                
+                <div class="cosmic-info">
+                    <div id="wuxing-info" class="info-panel">
+                        <h3 class="panel-title">
+                            <span class="title-icon">🌟</span>
+                            天时 (五行流转)
+                        </h3>
+                        <div class="wuxing-display">
+                            <div id="wuxing-cycle" class="cycle-display">木 → 火 → 土 → 金 → 水</div>
+                            <div class="current-element">
+                                当前元素: <strong id="wuxing-element" class="element-highlight">?</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="daily-hexagram-info" class="info-panel">
+                        <h3 class="panel-title">
+                            <span class="title-icon">☯️</span>
+                            今日之卦
+                        </h3>
+                        <div class="hexagram-display">
+                            <p id="daily-hexagram-name" class="hexagram-name"></p>
+                            <p id="daily-hexagram-desc" class="hexagram-desc"></p>
+                        </div>
+                    </div>
+                    
+                    <div id="time-info" class="info-panel">
+                        <h3 class="panel-title">
+                            <span class="title-icon">🕐</span>
+                            时辰信息
+                        </h3>
+                        <div class="time-display">
+                            <div id="current-season" class="season-info">季节: <span>春</span></div>
+                            <div id="current-ganzhi" class="ganzhi-info">干支: <span>甲子</span></div>
+                            <div id="current-jieqi" class="jieqi-info">节气: <span>立春</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="game-main">
+            <div class="game-layout">
+                <!-- 左侧：游戏棋盘 -->
+                <div class="board-section">
+                    <div id="game-board" role="grid" aria-label="九宫八卦阵游戏棋盘" class="game-board">
+                        <div class="board-header">
+                            <h3 class="board-title">
+                                <span class="board-icon">☯️</span>
+                                九宫八卦阵
+                                <span class="board-subtitle">天地人三才之道</span>
+                            </h3>
+                        </div>
+                        <div id="board-grid" role="grid" aria-label="3x3游戏网格" class="board-grid">
+                            <div class="palace palace-gen" data-pos="0" data-bagua="艮" data-element="土" role="gridcell" tabindex="0" aria-label="艮位，土元素，位置0">
+                                <div class="palace-symbol">☶</div>
+                                <div class="palace-name">艮</div>
+                                <div class="palace-element">土</div>
+                            </div>
+                            <div class="palace palace-li" data-pos="1" data-bagua="离" data-element="火" role="gridcell" tabindex="0" aria-label="离位，火元素，位置1">
+                                <div class="palace-symbol">☲</div>
+                                <div class="palace-name">离</div>
+                                <div class="palace-element">火</div>
+                            </div>
+                            <div class="palace palace-kun" data-pos="2" data-bagua="坤" data-element="土" role="gridcell" tabindex="0" aria-label="坤位，土元素，位置2">
+                                <div class="palace-symbol">☷</div>
+                                <div class="palace-name">坤</div>
+                                <div class="palace-element">土</div>
+                            </div>
+                            <div class="palace palace-zhen" data-pos="3" data-bagua="震" data-element="木" role="gridcell" tabindex="0" aria-label="震位，木元素，位置3">
+                                <div class="palace-symbol">☳</div>
+                                <div class="palace-name">震</div>
+                                <div class="palace-element">木</div>
+                            </div>
+                            <div class="palace palace-center" data-pos="4" data-bagua="中" data-element="土" role="gridcell" tabindex="0" aria-label="中央位，土元素，位置4">
+                                <div class="palace-symbol">⚊⚊</div>
+                                <div class="palace-name">中宫</div>
+                                <div class="palace-element">土</div>
+                            </div>
+                            <div class="palace palace-dui" data-pos="5" data-bagua="兑" data-element="金" role="gridcell" tabindex="0" aria-label="兑位，金元素，位置5">
+                                <div class="palace-symbol">☱</div>
+                                <div class="palace-name">兑</div>
+                                <div class="palace-element">金</div>
+                            </div>
+                            <div class="palace palace-xun" data-pos="6" data-bagua="巽" data-element="木" role="gridcell" tabindex="0" aria-label="巽位，木元素，位置6">
+                                <div class="palace-symbol">☴</div>
+                                <div class="palace-name">巽</div>
+                                <div class="palace-element">木</div>
+                            </div>
+                            <div class="palace palace-kan" data-pos="7" data-bagua="坎" data-element="水" role="gridcell" tabindex="0" aria-label="坎位，水元素，位置7">
+                                <div class="palace-symbol">☵</div>
+                                <div class="palace-name">坎</div>
+                                <div class="palace-element">水</div>
+                            </div>
+                            <div class="palace palace-qian" data-pos="8" data-bagua="乾" data-element="金" role="gridcell" tabindex="0" aria-label="乾位，金元素，位置8">
+                                <div class="palace-symbol">☰</div>
+                                <div class="palace-name">乾</div>
+                                <div class="palace-element">金</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：玩家信息 -->
+                <div class="players-section">
+                    <div id="players-container" class="players-container">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <span class="section-icon">👥</span>
+                                修行者
+                            </h2>
+                        </div>
+                        <div id="players-list" class="players-list">
+                            <!-- Player info will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 手牌区域 -->
+        <div id="player-hand-container" class="hand-container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🎴</span>
+                    手中法器
+                </h2>
+            </div>
+            <div id="player-hand" class="hand-grid">
+                <!-- Player's cards will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- 游戏控制区域 -->
+        <div id="controls" class="controls-container" role="toolbar" aria-label="游戏控制按钮">
+            <div id="lobby-controls" class="lobby-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">⚡</span>
+                        开启修行之路
+                    </h2>
+                </div>
+                
+                <div class="controls-grid">
+                    <div id="start-controls" class="control-section">
+                        <h3 class="control-title">
+                            <span class="control-icon">🌟</span>
+                            创建新局
+                        </h3>
+                        <div class="input-group">
+                            <label for="player-name">修行者姓名:</label>
+                            <input type="text" id="player-name" value="修行者" placeholder="输入您的姓名" class="styled-input">
+                        </div>
+                        
+                        <button id="create-game-btn" class="primary-btn" aria-label="创建新游戏" accesskey="c">
+                            <span class="btn-icon">✨</span>
+                            创建修行场
+                        </button>
+                        
+                        <div id="ai-settings" class="ai-panel" style="display: none;">
+                            <h4 class="ai-title">
+                                <span class="ai-icon">🤖</span>
+                                智慧助手设置
+                            </h4>
+                            <div class="input-group">
+                                <label for="ai-count">AI修行者数量:</label>
+                                <input type="number" id="ai-count" value="1" min="0" max="3" class="styled-input">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="ai-difficulty">智慧等级:</label>
+                                <select id="ai-difficulty" class="styled-select">
+                                    <option value="easy">初学 - 学者型</option>
+                                    <option value="normal" selected>精通 - 平衡型</option>
+                                    <option value="hard">大师 - 策略宗师</option>
+                                </select>
+                            </div>
+                            
+                            <button id="start-game-btn" class="secondary-btn" aria-label="开始游戏" accesskey="s">
+                                <span class="btn-icon">🎯</span>
+                                开始修行
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="join-controls" class="control-section">
+                        <h3 class="control-title">
+                            <span class="control-icon">🚪</span>
+                            加入现有局
+                        </h3>
+                        <div class="input-group">
+                            <label for="game-id-input">修行场ID:</label>
+                            <input type="text" id="game-id-input" placeholder="输入修行场ID" class="styled-input">
+                        </div>
+                        <button id="join-game-btn" class="secondary-btn">
+                            <span class="btn-icon">🔗</span>
+                            加入修行
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="game-actions" class="game-actions-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">⚔️</span>
+                        修行操作
+                    </h2>
+                </div>
+                
+                <div class="actions-grid">
+                    <button id="play-card-btn" class="action-btn" aria-label="出牌" accesskey="p" disabled>
+                        <span class="btn-icon">🎴</span>
+                        施展法器
+                    </button>
+                    <button id="meditate-btn" class="action-btn" aria-label="冥想恢复气值" accesskey="m" disabled>
+                        <span class="btn-icon">🧘</span>
+                        冥想聚气
+                    </button>
+                    <button id="move-btn" class="action-btn" aria-label="移动位置" accesskey="v" disabled>
+                        <span class="btn-icon">🚶</span>
+                        移动方位
+                    </button>
+                    <button id="study-btn" class="action-btn" aria-label="学习增加道行" accesskey="t" disabled>
+                        <span class="btn-icon">📚</span>
+                        研习经典
+                    </button>
+                    <button id="end-turn-btn" class="action-btn primary" aria-label="结束回合" accesskey="e" disabled>
+                        <span class="btn-icon">✅</span>
+                        结束回合
+                    </button>
+                </div>
+                
+                <div id="ai-assistance" class="ai-assistance-panel">
+                    <h4 class="assistance-title">
+                        <span class="assistance-icon">🧠</span>
+                        智慧指引
+                    </h4>
+                    <button id="request-hint-btn" class="hint-btn">
+                        <span class="btn-icon">💡</span>
+                        请求指点
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 修行日志 -->
+        <div id="game-log-container" class="log-container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">📜</span>
+                    修行记录
+                </h2>
+            </div>
+            <div id="game-log" class="game-log"></div>
+        </div>
+
+        <!-- 智慧显示区域 -->
+        <div id="ai-thinking" class="wisdom-panel thinking-panel" style="display: none;">
+            <div class="wisdom-header">
+                <h3 class="wisdom-title">
+                    <span class="wisdom-icon">🤔</span>
+                    智者思辨中...
+                </h3>
+            </div>
+            <div class="wisdom-content">
+                <!-- AI思考过程将在这里显示 -->
+            </div>
+        </div>
+
+        <div id="ai-hint" class="wisdom-panel hint-panel" style="display: none;">
+            <div class="wisdom-header">
+                <h3 class="wisdom-title">
+                    <span class="wisdom-icon">💡</span>
+                    智者指点
+                </h3>
+            </div>
+            <div class="wisdom-content">
+                <!-- AI建议将在这里显示 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏结束模态框 -->
+    <div id="game-over-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon">🏆</span>
+                    修行圆满
+                </h2>
+            </div>
+            <div class="modal-body">
+                <p id="winner-announcement" class="winner-text"></p>
+                <div class="victory-details">
+                    <!-- 胜利详情将在这里显示 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="close-modal-btn" class="modal-btn">
+                    <span class="btn-icon">✨</span>
+                    继续修行
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
