@@ -1,0 +1,2152 @@
+{
+  "hexagram_cards": {
+    "hexagram_01": {
+      "id": "hexagram_01",
+      "name": "乾为天",
+      "short_name": "乾",
+      "number": 1,
+      "description": "天行健，君子以自强不息",
+      "cost": 6,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "qian",
+      "judgment": "元亨利贞",
+      "image": "天行健，君子以自强不息",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        },
+        {
+          "type": "DRAW_CARDS",
+          "amount": 2,
+          "description": "天道酬勤，抽取2张卡牌"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "大哉乾元，万物资始",
+      "artwork": "☰☰",
+      "sound_effect": "天",
+      "trigram_combination": "qian_qian",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_02": {
+      "id": "hexagram_02",
+      "name": "坤为地",
+      "short_name": "坤",
+      "number": 2,
+      "description": "地势坤，君子以厚德载物",
+      "cost": 6,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "kun",
+      "judgment": "元亨，利牝马之贞",
+      "image": "地势坤，君子以厚德载物",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        },
+        {
+          "type": "HEAL",
+          "amount": 4,
+          "description": "大地滋养，恢复4点生命值"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 3,
+          "description": "需要至少3点阴气"
+        }
+      ],
+      "flavor_text": "至哉坤元，万物资生",
+      "artwork": "☷☷",
+      "sound_effect": "地",
+      "trigram_combination": "kun_kun",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_03": {
+      "id": "hexagram_03",
+      "name": "水雷屯",
+      "short_name": "屯",
+      "number": 3,
+      "description": "云雷屯，君子以经纶",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "zhen",
+      "judgment": "元亨利贞，勿用有攸往",
+      "image": "云雷屯，君子以经纶",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        },
+        {
+          "type": "ACCUMULATE_RESOURCES",
+          "amount": 2,
+          "description": "积蓄力量，获得2点资源"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "万物始生，艰难困顿",
+      "artwork": "☵☳",
+      "sound_effect": "水",
+      "trigram_combination": "kan_zhen",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_04": {
+      "id": "hexagram_04",
+      "name": "山水蒙",
+      "short_name": "蒙",
+      "number": 4,
+      "description": "山下出泉，蒙，君子以果行育德",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "kan",
+      "judgment": "亨，匪我求童蒙，童蒙求我",
+      "image": "山下出泉，蒙，君子以果行育德",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        },
+        {
+          "type": "GAIN_WISDOM",
+          "amount": 2,
+          "description": "启蒙智慧，增加2点智慧"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "启蒙教育，去除愚昧",
+      "artwork": "☶☵",
+      "sound_effect": "山",
+      "trigram_combination": "gen_kan",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_05": {
+      "id": "hexagram_05",
+      "name": "水天需",
+      "short_name": "需",
+      "number": 5,
+      "description": "云上于天，需，君子以饮食宴乐",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "qian",
+      "judgment": "有孚，光亨，贞吉",
+      "image": "云上于天，需，君子以饮食宴乐",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        },
+        {
+          "type": "WAIT_BONUS",
+          "multiplier": 1.5,
+          "description": "等待时机，下次行动效果增强50%"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "等待时机，不可妄动",
+      "artwork": "☵☰",
+      "sound_effect": "水",
+      "trigram_combination": "kan_qian",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_06": {
+      "id": "hexagram_06",
+      "name": "天水讼",
+      "short_name": "讼",
+      "number": 6,
+      "description": "天与水违行，讼，君子以作事谋始",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "kan",
+      "judgment": "有孚，窒惕，中吉",
+      "image": "天与水违行，讼，君子以作事谋始",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "争讼之象，慎重行事",
+      "artwork": "☰☵",
+      "sound_effect": "天",
+      "trigram_combination": "qian_kan",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_07": {
+      "id": "hexagram_07",
+      "name": "地水师",
+      "short_name": "师",
+      "number": 7,
+      "description": "地中有水，师，君子以容民畜众",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "kan",
+      "judgment": "贞，丈人吉，无咎",
+      "image": "地中有水，师，君子以容民畜众",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "用兵之道，以正治国",
+      "artwork": "☷☵",
+      "sound_effect": "地",
+      "trigram_combination": "kun_kan",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_08": {
+      "id": "hexagram_08",
+      "name": "水地比",
+      "short_name": "比",
+      "number": 8,
+      "description": "地上有水，比，先王以建万国",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "kun",
+      "judgment": "吉，原筮元永贞",
+      "image": "地上有水，比，先王以建万国",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "亲比和睦，团结合作",
+      "artwork": "☵☷",
+      "sound_effect": "水",
+      "trigram_combination": "kan_kun",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_09": {
+      "id": "hexagram_09",
+      "name": "风天小畜",
+      "short_name": "小畜",
+      "number": 9,
+      "description": "风行天上，小畜，君子以懿文德",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "qian",
+      "judgment": "亨，密云不雨",
+      "image": "风行天上，小畜，君子以懿文德",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "小有积蓄，尚未丰盈",
+      "artwork": "☴☰",
+      "sound_effect": "风",
+      "trigram_combination": "xun_qian",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_10": {
+      "id": "hexagram_10",
+      "name": "天泽履",
+      "short_name": "履",
+      "number": 10,
+      "description": "上天下泽，履，君子以辨上下",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "dui",
+      "judgment": "履虎尾，不咥人，亨",
+      "image": "上天下泽，履，君子以辨上下",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "如履薄冰，谨慎前行",
+      "artwork": "☰☱",
+      "sound_effect": "天",
+      "trigram_combination": "qian_dui",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_11": {
+      "id": "hexagram_11",
+      "name": "地天泰",
+      "short_name": "泰",
+      "number": 11,
+      "description": "天地交，泰，后以财成天地之道",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "qian",
+      "judgment": "小往大来，吉亨",
+      "image": "天地交，泰，后以财成天地之道",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "天地交泰，万物通达",
+      "artwork": "☷☰",
+      "sound_effect": "地",
+      "trigram_combination": "kun_qian",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_12": {
+      "id": "hexagram_12",
+      "name": "天地否",
+      "short_name": "否",
+      "number": 12,
+      "description": "天地不交，否，君子以俭德辟难",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "kun",
+      "judgment": "否之匪人，不利君子贞",
+      "image": "天地不交，否，君子以俭德辟难",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "天地不交，闭塞不通",
+      "artwork": "☰☷",
+      "sound_effect": "天",
+      "trigram_combination": "qian_kun",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_13": {
+      "id": "hexagram_13",
+      "name": "天火同人",
+      "short_name": "同人",
+      "number": 13,
+      "description": "天与火，同人，君子以类族辨物",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "li",
+      "judgment": "同人于野，亨",
+      "image": "天与火，同人，君子以类族辨物",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "志同道合，团结一心",
+      "artwork": "☰☲",
+      "sound_effect": "天",
+      "trigram_combination": "qian_li",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_14": {
+      "id": "hexagram_14",
+      "name": "火天大有",
+      "short_name": "大有",
+      "number": 14,
+      "description": "火在天上，大有，君子以遏恶扬善",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "qian",
+      "judgment": "元亨",
+      "image": "火在天上，大有，君子以遏恶扬善",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "大有收获，功德圆满",
+      "artwork": "☲☰",
+      "sound_effect": "火",
+      "trigram_combination": "li_qian",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_15": {
+      "id": "hexagram_15",
+      "name": "地山谦",
+      "short_name": "谦",
+      "number": 15,
+      "description": "地中有山，谦，君子以裒多益寡",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "gen",
+      "judgment": "亨，君子有终",
+      "image": "地中有山，谦，君子以裒多益寡",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "谦逊美德，获得尊敬",
+      "artwork": "☷☶",
+      "sound_effect": "地",
+      "trigram_combination": "kun_gen",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_16": {
+      "id": "hexagram_16",
+      "name": "雷地豫",
+      "short_name": "豫",
+      "number": 16,
+      "description": "雷出地奋，豫，先王以作乐崇德",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "kun",
+      "judgment": "利建侯行师",
+      "image": "雷出地奋，豫，先王以作乐崇德",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "和悦快乐，顺应天时",
+      "artwork": "☳☷",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_kun",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_17": {
+      "id": "hexagram_17",
+      "name": "泽雷随",
+      "short_name": "随",
+      "number": 17,
+      "description": "泽中有雷，随，君子以向晦入宴息",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "zhen",
+      "judgment": "元亨利贞，无咎",
+      "image": "泽中有雷，随，君子以向晦入宴息",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "随顺时势，顺应变化",
+      "artwork": "☱☳",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_zhen",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_18": {
+      "id": "hexagram_18",
+      "name": "山风蛊",
+      "short_name": "蛊",
+      "number": 18,
+      "description": "山下有风，蛊，君子以振民育德",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "xun",
+      "judgment": "元亨，利涉大川",
+      "image": "山下有风，蛊，君子以振民育德",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "整治腐败，革新图强",
+      "artwork": "☶☴",
+      "sound_effect": "山",
+      "trigram_combination": "gen_xun",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_19": {
+      "id": "hexagram_19",
+      "name": "地泽临",
+      "short_name": "临",
+      "number": 19,
+      "description": "泽上有地，临，君子以教思无穷",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "dui",
+      "judgment": "元亨利贞，至于八月有凶",
+      "image": "泽上有地，临，君子以教思无穷",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "君临天下，教化万民",
+      "artwork": "☷☱",
+      "sound_effect": "地",
+      "trigram_combination": "kun_dui",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_20": {
+      "id": "hexagram_20",
+      "name": "风地观",
+      "short_name": "观",
+      "number": 20,
+      "description": "风行地上，观，先王以省方观民",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "kun",
+      "judgment": "盥而不荐，有孚颙若",
+      "image": "风行地上，观，先王以省方观民",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "观察形势，深思熟虑",
+      "artwork": "☴☷",
+      "sound_effect": "风",
+      "trigram_combination": "xun_kun",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_21": {
+      "id": "hexagram_21",
+      "name": "火雷噬嗑",
+      "short_name": "噬嗑",
+      "number": 21,
+      "description": "雷电，噬嗑，先王以明罚敕法",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "zhen",
+      "judgment": "亨，利用狱",
+      "image": "雷电，噬嗑，先王以明罚敕法",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "咬合断决，执法严明",
+      "artwork": "☲☳",
+      "sound_effect": "火",
+      "trigram_combination": "li_zhen",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_22": {
+      "id": "hexagram_22",
+      "name": "山火贲",
+      "short_name": "贲",
+      "number": 22,
+      "description": "山下有火，贲，君子以明庶政",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "li",
+      "judgment": "亨，小利有攸往",
+      "image": "山下有火，贲，君子以明庶政",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "文饰美化，外表华丽",
+      "artwork": "☶☲",
+      "sound_effect": "山",
+      "trigram_combination": "gen_li",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_23": {
+      "id": "hexagram_23",
+      "name": "山地剥",
+      "short_name": "剥",
+      "number": 23,
+      "description": "山附于地，剥，上以厚下安宅",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "kun",
+      "judgment": "不利有攸往",
+      "image": "山附于地，剥，上以厚下安宅",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "剥落衰败，时运不济",
+      "artwork": "☶☷",
+      "sound_effect": "山",
+      "trigram_combination": "gen_kun",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_24": {
+      "id": "hexagram_24",
+      "name": "地雷复",
+      "short_name": "复",
+      "number": 24,
+      "description": "雷在地中，复，先王以至日闭关",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "zhen",
+      "judgment": "亨，出入无疾",
+      "image": "雷在地中，复，先王以至日闭关",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "一阳来复，重新开始",
+      "artwork": "☷☳",
+      "sound_effect": "地",
+      "trigram_combination": "kun_zhen",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_25": {
+      "id": "hexagram_25",
+      "name": "天雷无妄",
+      "short_name": "无妄",
+      "number": 25,
+      "description": "天下雷行，无妄，先王以茂对时",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "zhen",
+      "judgment": "元亨利贞",
+      "image": "天下雷行，无妄，先王以茂对时",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "顺应自然，不可妄为",
+      "artwork": "☰☳",
+      "sound_effect": "天",
+      "trigram_combination": "qian_zhen",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_26": {
+      "id": "hexagram_26",
+      "name": "山天大畜",
+      "short_name": "大畜",
+      "number": 26,
+      "description": "天在山中，大畜，君子以多识前言往行",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "qian",
+      "judgment": "利贞，不家食吉",
+      "image": "天在山中，大畜，君子以多识前言往行",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "大有积蓄，厚德载物",
+      "artwork": "☶☰",
+      "sound_effect": "山",
+      "trigram_combination": "gen_qian",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_27": {
+      "id": "hexagram_27",
+      "name": "山雷颐",
+      "short_name": "颐",
+      "number": 27,
+      "description": "山下有雷，颐，君子以慎言语",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "zhen",
+      "judgment": "贞吉，观颐",
+      "image": "山下有雷，颐，君子以慎言语",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "颐养身心，谨慎言行",
+      "artwork": "☶☳",
+      "sound_effect": "山",
+      "trigram_combination": "gen_zhen",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_28": {
+      "id": "hexagram_28",
+      "name": "泽风大过",
+      "short_name": "大过",
+      "number": 28,
+      "description": "泽灭木，大过，君子以独立不惧",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "xun",
+      "judgment": "栋桡，利有攸往",
+      "image": "泽灭木，大过，君子以独立不惧",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "大有过度，承担重任",
+      "artwork": "☱☴",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_xun",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_29": {
+      "id": "hexagram_29",
+      "name": "坎为水",
+      "short_name": "坎",
+      "number": 29,
+      "description": "水洊至，习坎，君子以常德行",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "kan",
+      "judgment": "习坎，有孚，维心亨",
+      "image": "水洊至，习坎，君子以常德行",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "重重险阻，需要智慧",
+      "artwork": "☵☵",
+      "sound_effect": "水",
+      "trigram_combination": "kan_kan",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_30": {
+      "id": "hexagram_30",
+      "name": "离为火",
+      "short_name": "离",
+      "number": 30,
+      "description": "明两作，离，大人以继明照于四方",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "li",
+      "judgment": "利贞，亨",
+      "image": "明两作，离，大人以继明照于四方",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "光明磊落，文明昌盛",
+      "artwork": "☲☲",
+      "sound_effect": "火",
+      "trigram_combination": "li_li",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_31": {
+      "id": "hexagram_31",
+      "name": "泽山咸",
+      "short_name": "咸",
+      "number": 31,
+      "description": "山上有泽，咸，君子以虚受人",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "gen",
+      "judgment": "亨，利贞，取女吉",
+      "image": "山上有泽，咸，君子以虚受人",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "感应相通，心心相印",
+      "artwork": "☱☶",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_gen",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_32": {
+      "id": "hexagram_32",
+      "name": "雷风恒",
+      "short_name": "恒",
+      "number": 32,
+      "description": "雷风，恒，君子以立不易方",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "xun",
+      "judgment": "亨，无咎，利贞",
+      "image": "雷风，恒，君子以立不易方",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "持之以恒，坚持不懈",
+      "artwork": "☳☴",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_xun",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_33": {
+      "id": "hexagram_33",
+      "name": "天山遁",
+      "short_name": "遁",
+      "number": 33,
+      "description": "天下有山，遁，君子以远小人",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "gen",
+      "judgment": "亨，小利贞",
+      "image": "天下有山，遁，君子以远小人",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "退避隐遁，远离小人",
+      "artwork": "☰☶",
+      "sound_effect": "天",
+      "trigram_combination": "qian_gen",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_34": {
+      "id": "hexagram_34",
+      "name": "雷天大壮",
+      "short_name": "大壮",
+      "number": 34,
+      "description": "雷在天上，大壮，君子以非礼弗履",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "qian",
+      "judgment": "利贞",
+      "image": "雷在天上，大壮，君子以非礼弗履",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "阳气壮盛，刚健有力",
+      "artwork": "☳☰",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_qian",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_35": {
+      "id": "hexagram_35",
+      "name": "火地晋",
+      "short_name": "晋",
+      "number": 35,
+      "description": "明出地上，晋，君子以自昭明德",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "kun",
+      "judgment": "康侯用锡马蕃庶",
+      "image": "明出地上，晋，君子以自昭明德",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "光明上进，前程似锦",
+      "artwork": "☲☷",
+      "sound_effect": "火",
+      "trigram_combination": "li_kun",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_36": {
+      "id": "hexagram_36",
+      "name": "地火明夷",
+      "short_name": "明夷",
+      "number": 36,
+      "description": "明入地中，明夷，君子以莅众",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "li",
+      "judgment": "利艰贞",
+      "image": "明入地中，明夷，君子以莅众",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "光明受损，韬光养晦",
+      "artwork": "☷☲",
+      "sound_effect": "地",
+      "trigram_combination": "kun_li",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_37": {
+      "id": "hexagram_37",
+      "name": "风火家人",
+      "short_name": "家人",
+      "number": 37,
+      "description": "风自火出，家人，君子以言有物",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "li",
+      "judgment": "利女贞",
+      "image": "风自火出，家人，君子以言有物",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "家庭和睦，各司其职",
+      "artwork": "☴☲",
+      "sound_effect": "风",
+      "trigram_combination": "xun_li",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_38": {
+      "id": "hexagram_38",
+      "name": "火泽睽",
+      "short_name": "睽",
+      "number": 38,
+      "description": "上火下泽，睽，君子以同而异",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "dui",
+      "judgment": "小事吉",
+      "image": "上火下泽，睽，君子以同而异",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "意见分歧，求同存异",
+      "artwork": "☲☱",
+      "sound_effect": "火",
+      "trigram_combination": "li_dui",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_39": {
+      "id": "hexagram_39",
+      "name": "水山蹇",
+      "short_name": "蹇",
+      "number": 39,
+      "description": "山上有水，蹇，君子以反身修德",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "gen",
+      "judgment": "利西南，不利东北",
+      "image": "山上有水，蹇，君子以反身修德",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "艰难险阻，反省修身",
+      "artwork": "☵☶",
+      "sound_effect": "水",
+      "trigram_combination": "kan_gen",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_40": {
+      "id": "hexagram_40",
+      "name": "雷水解",
+      "short_name": "解",
+      "number": 40,
+      "description": "雷雨作，解，君子以赦过宥罪",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "kan",
+      "judgment": "利西南，无所往",
+      "image": "雷雨作，解，君子以赦过宥罪",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "解除困难，宽恕过错",
+      "artwork": "☳☵",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_kan",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_41": {
+      "id": "hexagram_41",
+      "name": "山泽损",
+      "short_name": "损",
+      "number": 41,
+      "description": "山下有泽，损，君子以惩忿窒欲",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "dui",
+      "judgment": "有孚，元吉，无咎",
+      "image": "山下有泽，损，君子以惩忿窒欲",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "减损克制，修身养性",
+      "artwork": "☶☱",
+      "sound_effect": "山",
+      "trigram_combination": "gen_dui",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_42": {
+      "id": "hexagram_42",
+      "name": "风雷益",
+      "short_name": "益",
+      "number": 42,
+      "description": "风雷，益，君子以见善则迁",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "zhen",
+      "judgment": "利有攸往，利涉大川",
+      "image": "风雷，益，君子以见善则迁",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "增益进步，见贤思齐",
+      "artwork": "☴☳",
+      "sound_effect": "风",
+      "trigram_combination": "xun_zhen",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_43": {
+      "id": "hexagram_43",
+      "name": "泽天夬",
+      "short_name": "夬",
+      "number": 43,
+      "description": "泽上于天，夬，君子以施禄及下",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "qian",
+      "judgment": "扬于王庭，孚号",
+      "image": "泽上于天，夬，君子以施禄及下",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "决断果敢，除恶务尽",
+      "artwork": "☱☰",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_qian",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_44": {
+      "id": "hexagram_44",
+      "name": "天风姤",
+      "short_name": "姤",
+      "number": 44,
+      "description": "天下有风，姤，后以施命诰四方",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "xun",
+      "judgment": "女壮，勿用取女",
+      "image": "天下有风，姤，后以施命诰四方",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "不期而遇，意外相逢",
+      "artwork": "☰☴",
+      "sound_effect": "天",
+      "trigram_combination": "qian_xun",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_45": {
+      "id": "hexagram_45",
+      "name": "泽地萃",
+      "short_name": "萃",
+      "number": 45,
+      "description": "泽上于地，萃，君子以除戎器",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "kun",
+      "judgment": "亨，王假有庙",
+      "image": "泽上于地，萃，君子以除戎器",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "聚集汇合，团结一致",
+      "artwork": "☱☷",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_kun",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_46": {
+      "id": "hexagram_46",
+      "name": "地风升",
+      "short_name": "升",
+      "number": 46,
+      "description": "地中生木，升，君子以顺德",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "xun",
+      "judgment": "元亨，用见大人",
+      "image": "地中生木，升，君子以顺德",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "上升发展，步步高升",
+      "artwork": "☷☴",
+      "sound_effect": "地",
+      "trigram_combination": "kun_xun",
+      "wuxing_element": "土",
+      "season_bonus": "夏"
+    },
+    "hexagram_47": {
+      "id": "hexagram_47",
+      "name": "泽水困",
+      "short_name": "困",
+      "number": 47,
+      "description": "泽无水，困，君子以致命遂志",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "kan",
+      "judgment": "亨，贞，大人吉",
+      "image": "泽无水，困，君子以致命遂志",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "困顿艰难，坚持理想",
+      "artwork": "☱☵",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_kan",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_48": {
+      "id": "hexagram_48",
+      "name": "水风井",
+      "short_name": "井",
+      "number": 48,
+      "description": "木上有水，井，君子以劳民劝相",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "xun",
+      "judgment": "改邑不改井",
+      "image": "木上有水，井，君子以劳民劝相",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "井水不竭，泽被万民",
+      "artwork": "☵☴",
+      "sound_effect": "水",
+      "trigram_combination": "kan_xun",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_49": {
+      "id": "hexagram_49",
+      "name": "泽火革",
+      "short_name": "革",
+      "number": 49,
+      "description": "泽中有火，革，君子以治历明时",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "li",
+      "judgment": "巳日乃孚",
+      "image": "泽中有火，革，君子以治历明时",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "变革更新，除旧布新",
+      "artwork": "☱☲",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_li",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_50": {
+      "id": "hexagram_50",
+      "name": "火风鼎",
+      "short_name": "鼎",
+      "number": 50,
+      "description": "木上有火，鼎，君子以正位凝命",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "xun",
+      "judgment": "元吉，亨",
+      "image": "木上有火，鼎，君子以正位凝命",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "鼎新革故，稳固根基",
+      "artwork": "☲☴",
+      "sound_effect": "火",
+      "trigram_combination": "li_xun",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_51": {
+      "id": "hexagram_51",
+      "name": "震为雷",
+      "short_name": "震",
+      "number": 51,
+      "description": "洊雷，震，君子以恐惧修省",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "zhen",
+      "judgment": "亨，震来虩虩",
+      "image": "洊雷，震，君子以恐惧修省",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "震动警醒，反省修身",
+      "artwork": "☳☳",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_zhen",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_52": {
+      "id": "hexagram_52",
+      "name": "艮为山",
+      "short_name": "艮",
+      "number": 52,
+      "description": "兼山，艮，君子以思不出其位",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "gen",
+      "lower_trigram": "gen",
+      "judgment": "艮其背，不获其身",
+      "image": "兼山，艮，君子以思不出其位",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "止于至善，安分守己",
+      "artwork": "☶☶",
+      "sound_effect": "山",
+      "trigram_combination": "gen_gen",
+      "wuxing_element": "土",
+      "season_bonus": "冬"
+    },
+    "hexagram_53": {
+      "id": "hexagram_53",
+      "name": "风山渐",
+      "short_name": "渐",
+      "number": 53,
+      "description": "山上有木，渐，君子以居贤德",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "gen",
+      "judgment": "女归吉，利贞",
+      "image": "山上有木，渐，君子以居贤德",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "循序渐进，稳步发展",
+      "artwork": "☴☶",
+      "sound_effect": "风",
+      "trigram_combination": "xun_gen",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_54": {
+      "id": "hexagram_54",
+      "name": "雷泽归妹",
+      "short_name": "归妹",
+      "number": 54,
+      "description": "泽上有雷，归妹，君子以永终知敝",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "dui",
+      "judgment": "征凶，无攸利",
+      "image": "泽上有雷，归妹，君子以永终知敝",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "归顺从属，知进退",
+      "artwork": "☳☱",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_dui",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_55": {
+      "id": "hexagram_55",
+      "name": "雷火丰",
+      "short_name": "丰",
+      "number": 55,
+      "description": "雷电皆至，丰，君子以折狱致刑",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "li",
+      "judgment": "亨，王假之",
+      "image": "雷电皆至，丰，君子以折狱致刑",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "丰盛繁荣，光明正大",
+      "artwork": "☳☲",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_li",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_56": {
+      "id": "hexagram_56",
+      "name": "火山旅",
+      "short_name": "旅",
+      "number": 56,
+      "description": "山上有火，旅，君子以明慎用刑",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "gen",
+      "judgment": "小亨，旅贞吉",
+      "image": "山上有火，旅，君子以明慎用刑",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "旅途奔波，谨慎行事",
+      "artwork": "☲☶",
+      "sound_effect": "火",
+      "trigram_combination": "li_gen",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    },
+    "hexagram_57": {
+      "id": "hexagram_57",
+      "name": "巽为风",
+      "short_name": "巽",
+      "number": 57,
+      "description": "随风，巽，君子以申命行事",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "xun",
+      "judgment": "小亨，利有攸往",
+      "image": "随风，巽，君子以申命行事",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "顺风而行，柔顺谦逊",
+      "artwork": "☴☴",
+      "sound_effect": "风",
+      "trigram_combination": "xun_xun",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_58": {
+      "id": "hexagram_58",
+      "name": "兑为泽",
+      "short_name": "兑",
+      "number": 58,
+      "description": "丽泽，兑，君子以朋友讲习",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "dui",
+      "lower_trigram": "dui",
+      "judgment": "亨，利贞",
+      "image": "丽泽，兑，君子以朋友讲习",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "和悦喜乐，朋友相聚",
+      "artwork": "☱☱",
+      "sound_effect": "泽",
+      "trigram_combination": "dui_dui",
+      "wuxing_element": "金",
+      "season_bonus": "秋"
+    },
+    "hexagram_59": {
+      "id": "hexagram_59",
+      "name": "风水涣",
+      "short_name": "涣",
+      "number": 59,
+      "description": "风行水上，涣，先王以享于帝",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "kan",
+      "judgment": "亨，王假有庙",
+      "image": "风行水上，涣，先王以享于帝",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "涣散离析，需要团结",
+      "artwork": "☴☵",
+      "sound_effect": "风",
+      "trigram_combination": "xun_kan",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_60": {
+      "id": "hexagram_60",
+      "name": "水泽节",
+      "short_name": "节",
+      "number": 60,
+      "description": "泽上有水，节，君子以制数度",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "dui",
+      "judgment": "亨，苦节不可贞",
+      "image": "泽上有水，节，君子以制数度",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 1,
+          "description": "获得1点阴气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "节制有度，适可而止",
+      "artwork": "☵☱",
+      "sound_effect": "水",
+      "trigram_combination": "kan_dui",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_61": {
+      "id": "hexagram_61",
+      "name": "风泽中孚",
+      "short_name": "中孚",
+      "number": 61,
+      "description": "泽上有风，中孚，君子以议狱缓死",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yin",
+      "upper_trigram": "xun",
+      "lower_trigram": "dui",
+      "judgment": "豚鱼吉，利涉大川",
+      "image": "泽上有风，中孚，君子以议狱缓死",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 2,
+          "description": "需要至少2点阴气"
+        }
+      ],
+      "flavor_text": "诚信中正，感化他人",
+      "artwork": "☴☱",
+      "sound_effect": "风",
+      "trigram_combination": "xun_dui",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_62": {
+      "id": "hexagram_62",
+      "name": "雷山小过",
+      "short_name": "小过",
+      "number": 62,
+      "description": "山上有雷，小过，君子以行过乎恭",
+      "cost": 2,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yang",
+      "upper_trigram": "zhen",
+      "lower_trigram": "gen",
+      "judgment": "亨，利贞",
+      "image": "山上有雷，小过，君子以行过乎恭",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 1,
+          "description": "获得1点阳气"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "小有过度，谦恭有礼",
+      "artwork": "☳☶",
+      "sound_effect": "雷",
+      "trigram_combination": "zhen_gen",
+      "wuxing_element": "木",
+      "season_bonus": "春"
+    },
+    "hexagram_63": {
+      "id": "hexagram_63",
+      "name": "水火既济",
+      "short_name": "既济",
+      "number": 63,
+      "description": "水在火上，既济，君子以思患而豫防之",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yin",
+      "upper_trigram": "kan",
+      "lower_trigram": "li",
+      "judgment": "亨，小利贞",
+      "image": "水在火上，既济，君子以思患而豫防之",
+      "effects": [
+        {
+          "type": "GAIN_YIN",
+          "amount": 2,
+          "description": "获得2点阴气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 3,
+          "description": "需要至少3点阴气"
+        }
+      ],
+      "flavor_text": "功德圆满，防患未然",
+      "artwork": "☵☲",
+      "sound_effect": "水",
+      "trigram_combination": "kan_li",
+      "wuxing_element": "水",
+      "season_bonus": "冬"
+    },
+    "hexagram_64": {
+      "id": "hexagram_64",
+      "name": "火水未济",
+      "short_name": "未济",
+      "number": 64,
+      "description": "火在水上，未济，君子以慎辨物居方",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "li",
+      "lower_trigram": "kan",
+      "judgment": "亨，小狐汔济",
+      "image": "火在水上，未济，君子以慎辨物居方",
+      "effects": [
+        {
+          "type": "GAIN_YANG",
+          "amount": 2,
+          "description": "获得2点阳气"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 2,
+          "description": "需要至少2点阳气"
+        }
+      ],
+      "flavor_text": "尚未完成，继续努力",
+      "artwork": "☲☵",
+      "sound_effect": "火",
+      "trigram_combination": "li_kan",
+      "wuxing_element": "火",
+      "season_bonus": "夏"
+    }
+  },
+  "card_sets": {
+    "complete_64_hexagrams": {
+      "name": "完整六十四卦",
+      "description": "包含所有64卦的完整卡牌集合",
+      "cards": [
+        "hexagram_01",
+        "hexagram_02",
+        "hexagram_03",
+        "hexagram_04",
+        "hexagram_05",
+        "hexagram_06",
+        "hexagram_07",
+        "hexagram_08",
+        "hexagram_09",
+        "hexagram_10",
+        "hexagram_11",
+        "hexagram_12",
+        "hexagram_13",
+        "hexagram_14",
+        "hexagram_15",
+        "hexagram_16",
+        "hexagram_17",
+        "hexagram_18",
+        "hexagram_19",
+        "hexagram_20",
+        "hexagram_21",
+        "hexagram_22",
+        "hexagram_23",
+        "hexagram_24",
+        "hexagram_25",
+        "hexagram_26",
+        "hexagram_27",
+        "hexagram_28",
+        "hexagram_29",
+        "hexagram_30",
+        "hexagram_31",
+        "hexagram_32",
+        "hexagram_33",
+        "hexagram_34",
+        "hexagram_35",
+        "hexagram_36",
+        "hexagram_37",
+        "hexagram_38",
+        "hexagram_39",
+        "hexagram_40",
+        "hexagram_41",
+        "hexagram_42",
+        "hexagram_43",
+        "hexagram_44",
+        "hexagram_45",
+        "hexagram_46",
+        "hexagram_47",
+        "hexagram_48",
+        "hexagram_49",
+        "hexagram_50",
+        "hexagram_51",
+        "hexagram_52",
+        "hexagram_53",
+        "hexagram_54",
+        "hexagram_55",
+        "hexagram_56",
+        "hexagram_57",
+        "hexagram_58",
+        "hexagram_59",
+        "hexagram_60",
+        "hexagram_61",
+        "hexagram_62",
+        "hexagram_63",
+        "hexagram_64"
+      ]
+    },
+    "basic_8_trigrams": {
+      "name": "基础八卦",
+      "description": "八个纯卦",
+      "cards": [
+        "hexagram_01",
+        "hexagram_02",
+        "hexagram_29",
+        "hexagram_30",
+        "hexagram_51",
+        "hexagram_52",
+        "hexagram_57",
+        "hexagram_58"
+      ]
+    },
+    "legendary_hexagrams": {
+      "name": "传奇卦象",
+      "description": "最强大的卦象",
+      "cards": [
+        "hexagram_01",
+        "hexagram_02",
+        "hexagram_14",
+        "hexagram_26",
+        "hexagram_50",
+        "hexagram_55",
+        "hexagram_63"
+      ]
+    }
+  },
+  "metadata": {
+    "total_cards": 64,
+    "generation_date": "2024-09-24",
+    "version": "1.0",
+    "description": "完整的64卦牌数据，基于正宗易经文化"
+  }
+}

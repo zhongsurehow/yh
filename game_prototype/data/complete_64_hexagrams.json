@@ -1,0 +1,178 @@
+{
+  "hexagram_cards": {
+    "qian_1": {
+      "id": "qian_1",
+      "name": "乾为天",
+      "number": 1,
+      "description": "天行健，君子以自强不息",
+      "cost": 6,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yang",
+      "upper_trigram": "qian",
+      "lower_trigram": "qian",
+      "judgment": "元亨利贞",
+      "image": "天行健，君子以自强不息",
+      "effects": [
+        {
+          "type": "GAIN_ENERGY",
+          "amount": 3,
+          "description": "乾阳之力，获得3点能量"
+        },
+        {
+          "type": "DRAW_CARDS",
+          "amount": 2,
+          "description": "天道酬勤，抽取2张卡牌"
+        },
+        {
+          "type": "GAIN_ACTION_POINT",
+          "amount": 1,
+          "description": "本回合可额外行动一次"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YANG",
+          "value": 3,
+          "description": "需要至少3点阳气"
+        }
+      ],
+      "flavor_text": "大哉乾元，万物资始",
+      "artwork": "☰",
+      "sound_effect": "thunder"
+    },
+    "kun_2": {
+      "id": "kun_2",
+      "name": "坤为地",
+      "number": 2,
+      "description": "地势坤，君子以厚德载物",
+      "cost": 5,
+      "type": "hexagram",
+      "rarity": "legendary",
+      "element": "yin",
+      "upper_trigram": "kun",
+      "lower_trigram": "kun",
+      "judgment": "元亨，利牝马之贞",
+      "image": "地势坤，君子以厚德载物",
+      "effects": [
+        {
+          "type": "HEAL",
+          "amount": 4,
+          "description": "大地滋养，恢复4点生命值"
+        },
+        {
+          "type": "APPLY_STATUS",
+          "status": "defense_up",
+          "value": 3,
+          "duration": 3,
+          "description": "厚德载物，获得3点防御，持续3回合"
+        },
+        {
+          "type": "GAIN_STABILITY",
+          "amount": 2,
+          "description": "增加2点稳定性"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "MIN_YIN",
+          "value": 3,
+          "description": "需要至少3点阴气"
+        }
+      ],
+      "flavor_text": "至哉坤元，万物资生",
+      "artwork": "☷",
+      "sound_effect": "earth"
+    },
+    "zhun_3": {
+      "id": "zhun_3",
+      "name": "水雷屯",
+      "number": 3,
+      "description": "屯，刚柔始交而难生",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "rare",
+      "element": "yang",
+      "upper_trigram": "kan",
+      "lower_trigram": "zhen",
+      "judgment": "元亨利贞，勿用有攸往",
+      "image": "云雷屯，君子以经纶",
+      "effects": [
+        {
+          "type": "ACCUMULATE_RESOURCES",
+          "amount": 2,
+          "description": "积蓄力量，获得2点资源"
+        },
+        {
+          "type": "DELAY_OPPONENT",
+          "duration": 1,
+          "description": "延缓对手1回合"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "万物始生，艰难困顿",
+      "artwork": "☵☳",
+      "sound_effect": "storm"
+    },
+    "meng_4": {
+      "id": "meng_4",
+      "name": "山水蒙",
+      "number": 4,
+      "description": "蒙，山下有险，险而止",
+      "cost": 3,
+      "type": "hexagram",
+      "rarity": "common",
+      "element": "yin",
+      "upper_trigram": "gen",
+      "lower_trigram": "kan",
+      "judgment": "亨，匪我求童蒙，童蒙求我",
+      "image": "山下出泉，蒙，君子以果行育德",
+      "effects": [
+        {
+          "type": "GAIN_WISDOM",
+          "amount": 2,
+          "description": "启蒙智慧，增加2点智慧"
+        },
+        {
+          "type": "REVEAL_CARDS",
+          "amount": 3,
+          "description": "窥探对手3张手牌"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "启蒙教育，去除愚昧",
+      "artwork": "☶☵",
+      "sound_effect": "water"
+    },
+    "xu_5": {
+      "id": "xu_5",
+      "name": "水天需",
+      "number": 5,
+      "description": "需，须也，险在前也",
+      "cost": 4,
+      "type": "hexagram",
+      "rarity": "uncommon",
+      "element": "yang",
+      "upper_trigram": "kan",
+      "lower_trigram": "qian",
+      "judgment": "有孚，光亨，贞吉",
+      "image": "云上于天，需，君子以饮食宴乐",
+      "effects": [
+        {
+          "type": "WAIT_FOR_OPPORTUNITY",
+          "bonus_multiplier": 1.5,
+          "description": "等待时机，下次行动效果增强50%"
+        },
+        {
+          "type": "GAIN_PATIENCE",
+          "amount": 1,
+          "description": "增加1点耐心值"
+        }
+      ],
+      "conditions": [],
+      "flavor_text": "等待时机，不可妄动",
+      "artwork": "☵☰",
+      "sound_effect": "rain"
+    }
+  }
+}
