@@ -229,7 +229,6 @@ def handle_connect():
 @socketio.on('create_game')
 def handle_create_game(data):
     """创建新游戏"""
-    print(f"--- Received create_game event with data: {data} ---")
     print(f"收到创建游戏请求: {data}")
     try:
         player_name = data.get('player_name', '玩家1')
@@ -271,7 +270,6 @@ def handle_create_game(data):
 @socketio.on('start_game')
 def handle_start_game(data):
     """开始游戏"""
-    print(f"--- Received start_game event with data: {data} ---")
     try:
         game_id = data.get('game_id')
         ai_count = data.get('ai_count', 0)  # AI玩家数量
@@ -384,7 +382,6 @@ def handle_join_game(data):
 @socketio.on('player_action')
 def handle_player_action(data):
     """处理玩家行动 - 使用改进的游戏逻辑"""
-    print(f"--- Received player_action event with data: {data} ---")
     session_data = player_sessions.get(request.sid)
     if not session_data: 
         emit('error', {'message': '未找到会话信息'})

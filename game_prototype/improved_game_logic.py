@@ -85,7 +85,14 @@ class ImprovedGameLogic:
         target_position = action_data.get('position', player.position)
         
         # 查找卡牌
-        card_to_play = next((card for card in player.hand if hasattr(card, 'id') and card.id == card_id), None)
+        card_to_play = None
+        for card in player.hand:
+            if hasattr(card, 'id') and card.id == card_id:
+                card_to_play = card
+                break
+            elif hasattr(card, 'card_id') and card.card_id == card_id:
+                card_to_play = card
+                break
         
         if not card_to_play:
             return ActionResult(False, "手牌中没有此卡牌")

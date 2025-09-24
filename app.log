@@ -1,16 +1,11 @@
-Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
-✅ 成功加载 64 张64卦牌
-✅ 成功加载 64 张64卦牌 + 8 张基础卡牌，总计 72 张
+⚠️ 64卦数据文件不存在，使用基础卡牌
+❌ 加载基础卡牌失败: [Errno 2] No such file or directory: 'data/cards.json'
+Warning: Could not load basic cards: [Errno 2] No such file or directory: 'data/cards.json'
+✅ 成功加载 0 张64卦牌 + 0 张基础卡牌，总计 0 张
 📊 卡牌稀有度分布:
-   legendary: 9张
-   rare: 22张
-   common: 20张
-   uncommon: 21张
-Hexagram of the day: 风地观
- * Serving Flask app 'app'
- * Debug mode: off
-[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on all addresses (0.0.0.0)
- * Running on http://127.0.0.1:9000
- * Running on http://192.168.0.2:9000
-[33mPress CTRL+C to quit[0m
+Traceback (most recent call last):
+  File "/app/game_prototype/app.py", line 1129, in <module>
+    socketio.run(app, host='0.0.0.0', port=9000)
+  File "/home/jules/.pyenv/versions/3.12.11/lib/python3.12/site-packages/flask_socketio/__init__.py", line 640, in run
+    raise RuntimeError('The Werkzeug web server is not '
+RuntimeError: The Werkzeug web server is not designed to run in production. Pass allow_unsafe_werkzeug=True to the run() method to disable this error.
